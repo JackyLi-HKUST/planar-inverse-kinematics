@@ -1,0 +1,47 @@
+From a target to a safe path
+Jacky Li | HKUST MATH3900
+English synthetic narration. Illustrations and gameplay captured from the project website.
+
+0:00  The question
+Can a robot touch the same point with its elbow somewhere else?
+This bilingual project lets secondary-school students test that question.
+
+0:09  Keep the target fixed
+In the Playground, switch elbows and watch the tip stay put.
+In Target Challenge, you choose the angles yourself.
+
+0:18  Why are there two elbows?
+The elbow must be one link length from the base, so it lies on a circle.
+It must also be one link length from the target.
+Where the circles cross, both distances are right. Each intersection is a possible elbow.
+
+0:31  Which angle did we measure?
+With unit links and a target one unit to the right, the triangle is equilateral. Its inside angle is sixty degrees.
+The joint turns from the forward extension of link one. Its bend is therefore plus or minus one hundred and twenty degrees.
+
+0:47  Pair the angles
+For the lower elbow, the shoulder turns clockwise by sixty degrees. Reflect the triangle and both signs reverse.
+With three links, step back from the tip to the wrist and solve the same two-link problem.
+
+1:00  Can we land the catch?
+The original guide ended with a worked example. The Plotter gives readers a new problem to solve for themselves.
+In the final Plotter mission, grip the fish and deliver it to the basket.
+
+1:12  Why did this shortcut fail?
+Try a waypoint at zero, point seven five. Both endpoints are reachable.
+But the straight line comes within point six four of the base. The folded arm needs at least point seven zero.
+
+1:24  Where can we change elbows?
+Take the fish to the outer rim instead. At four point seven units, the links straighten.
+The two elbow poses meet here, so the arm can leave on the other branch.
+
+1:34  Will a straight line work now?
+Try going straight to the basket. The fish grazes the gull’s keep-clear zone.
+The gripper needs room for what it carries.
+
+1:42  One more waypoint
+Add a waypoint at one, two. The fish clears the gull. Lower it to the basket and release.
+
+1:48  What can the learner predict?
+The short exam returns to the notebook diagrams.
+The lesson is to check the target, the route between points, and the space the whole moving arm needs.
