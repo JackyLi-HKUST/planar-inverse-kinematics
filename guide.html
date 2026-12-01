@@ -6,7 +6,7 @@
   <meta name="description" content="A visual, bilingual explanation of 2-DOF planar inverse kinematics.">
   <title>How It Works — Planar Inverse Kinematics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-plotter-beta">
+  <link rel="stylesheet" href="assets/styles.css?v=white-diagrams">
   <link rel="stylesheet" href="assets/three-guide.css?v=learning-route">
 </head>
 <body data-page="guide">
@@ -18,10 +18,11 @@
       <p data-i18n="navExplore">EXPLORE</p>
       <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
       <a href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
-      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></b></a>
-      <a href="ik-plotter.html"><span aria-hidden="true">↳</span><b><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span> <small class="nav-beta">Beta</small></b></a>
-      <a class="active" href="guide.html"><span>03</span><b data-i18n="navGuide">How it works</b></a>
-      <a href="about.html"><span>04</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a class="active" href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
       <p data-i18n="navOnPage">ON THIS PAGE</p>
       <a href="#problem"><span>·</span><b><span data-lang-en>The problem</span><span data-lang-zh>問題是甚麼</span></b></a>
       <a href="#reachability"><span>·</span><b><span data-lang-en>Reachability check</span><span data-lang-zh>可達性判斷</span></b></a>
@@ -41,7 +42,7 @@
       <a href="guide-three.html"><span data-lang-en>Three links</span><span data-lang-zh>三連桿</span></a>
     </nav>
     <header class="article-hero">
-      <p class="eyebrow"><span data-lang-en>03 · TWO-LINK GUIDE</span><span data-lang-zh>03 · 雙連桿教學</span></p>
+      <p class="eyebrow"><span data-lang-en>04 · TWO-LINK GUIDE</span><span data-lang-zh>04 · 雙連桿教學</span></p>
       <h1 data-i18n="guideTitle">From a target (x, y) to joint angles</h1>
       <p class="lede" data-lang-en>Drag T. Can the arm reach it, and how many ways can it get there?</p>
       <p class="lede" data-lang-zh>拖動 T：手臂到得了嗎？有多少種姿態能到達？</p>
@@ -329,8 +330,8 @@
         <div class="section-copy">
           <p class="step-label"><span>F</span><span data-lang-en>PUT THE TWO SIGNS BACK</span><span data-lang-zh>代入 θ₂ 的正負號</span></p>
           <h2 id="solutionHeading">Two angle pairs, one target.</h2>
-          <p data-lang-en>Use positive θ₂ for one elbow intersection and negative θ₂ for the other. Recalculate θ₁ each time; both pairs reproduce exactly the same T under forward kinematics.</p>
-          <p data-lang-zh>θ₂ 取正值時對應其中一個肘部交點，取負值時則對應另一個。每次重新計算 θ₁，兩組答案代回正運動學後都會得到同一個 T。</p>
+          <p data-lang-en>When the circles cross twice, each intersection gives a different elbow E. Use its signed θ₂ to calculate θ₁. Both angle pairs take the pen to T, but the segments OE and ET occupy different places. A post on one of those segments can rule out that pose.</p>
+          <p data-lang-zh>兩個圓有兩個交點時，每個交點都是一個肘位 E。把對應的 θ₂ 連同正負號代入，就能求出 θ₁。兩組角度都讓筆尖到達 T，而連桿 OE 和 ET 各自經過不同位置。若其中一段被柱子擋住，那個姿態就用不了。</p>
           <div class="solution-equations">
             <div><span id="guideFirstBranch" class="branch-plus">θ₂ &gt; 0</span><b id="guideUpPair">(θ₁, θ₂) = (−7.0°, 82.0°)</b></div>
             <div><span class="branch-minus">θ₂ &lt; 0</span><b id="guideDownPair">(θ₁, θ₂) = (60.1°, −82.0°)</b></div>
@@ -354,8 +355,8 @@
       <section class="formula-summary" id="final-formulas" aria-labelledby="final-formulas-heading">
         <p class="eyebrow"><span data-lang-en>PUT IT TOGETHER</span><span data-lang-zh>整理成一套公式</span></p>
         <h2 id="final-formulas-heading"><span data-lang-en>Plug in the numbers.</span><span data-lang-zh>代入數字，就能算出角度。</span></h2>
-        <p data-lang-en>Given the target <i>(x,y)</i> and link lengths <i>L</i>₁, <i>L</i>₂, calculate these three lines in order. Use the same signed θ₂ in both the sine and cosine terms.</p>
-        <p data-lang-zh>已知目標 <i>(x,y)</i> 及連桿長度 <i>L</i>₁、<i>L</i>₂，依次計算以下三行。代入正弦和餘弦時，記得使用同一個帶正負號的 θ₂。</p>
+        <p data-lang-en>Given the target <i>(x,y)</i> and the link lengths, first find <i>c</i>, the cosine of the elbow angle. Choose a sign for θ₂, then use that same signed angle in both the sine and the cosine when calculating θ₁.</p>
+        <p data-lang-zh>已知目標 <i>(x,y)</i> 及連桿長度，先求肘角的餘弦值 <i>c</i>。再選定 θ₂ 的正負號，計算肩角 θ₁ 時，把同一個帶符號的 θ₂ 代入正弦和餘弦。</p>
         <div class="formula-summary-box">
           <div class="formula-summary-line"><b>c</b><span>= <span class="fraction"><span>x² + y² − L₁² − L₂²</span><span>2L₁L₂</span></span></span></div>
           <div class="formula-summary-line"><b>θ₂</b><span>= ± arccos(c)</span></div>
@@ -373,11 +374,15 @@
         <p class="formula-summary-note" data-lang-zh>若 |c| &gt; 1，則無解。若 c = ±1，兩個符號代表同一姿態；唯一的例外是等長連桿折回原點，此時 θ₂ = 180°，θ₁ 可以任選。在有兩解的情況下，換另一個符號並重算 θ₁，就得到第二組姿態。</p>
       </section>
       </div>
-      <footer class="lesson-footer"><a href="index.html">← <span data-i18n="backPlayground">Back to the playground</span></a><a class="lesson-next" href="guide-three.html"><span><small data-lang-en>NEXT · THREE LINKS</small><small data-lang-zh>下一步 · 三連桿</small><b data-lang-en>Find the wrist first</b><b data-lang-zh>先找手腕位置</b></span><i aria-hidden="true">→</i></a></footer>
+      <p class="reading-check"><button type="button" class="lesson-button" data-read="two"><span data-lang-en>Mark as read</span><span data-lang-zh>標記為已讀</span></button></p>
+      <footer class="lesson-footer"><a href="guide-three.html"><span data-lang-en>Extension · Set the tip direction with three links</span><span data-lang-zh>三連桿延伸 · 指定末端方向</span></a><a class="lesson-next" href="ik-plotter.html#obstacle"><span><small data-lang-en>TRY IT AT THE PIER</small><small data-lang-zh>到碼頭試一試</small><b data-lang-en>Which elbow can draw the line past the post?</b><b data-lang-zh>哪個肘位能避開木柱，畫完整條線？</b></span><i aria-hidden="true">→</i></a></footer>
+      <p><a class="quiet-link" href="exam.html"><span data-lang-en>Continue to 05 · Exam</span><span data-lang-zh>前往 05 · 小測驗</span> →</a></p>
     </article>
   </main>
+  <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=learning-route"></script>
   <script src="assets/kinematics.js?v=learning-route"></script>
-  <script src="assets/guide.js?v=final-formulas"></script>
+  <script src="assets/arm-drawing.js?v=bay-arm"></script>
+  <script src="assets/guide.js?v=notebook-exam"></script>
 </body>
 </html>

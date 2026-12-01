@@ -5,6 +5,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const linkOne = theme('link-one'), linkTwo = theme('link-two'), targetColor = theme('target');
   const branches = [theme('branch-plus'), theme('branch-minus')];
   const state = { x: 3.2, y: 1.6, l1: 2.7, l2: 2.0, branch: 0, theta1: 38, theta2: 72, baseAngle: 36, targetAngle: 143 };
+  const example = new URLSearchParams(location.search).get('example');
+  if (example === 'exam' || example === 'exam-edge') {
+    const atBoundary = example === 'exam-edge';
+    Object.assign(state, { x: atBoundary ? 2 : 1, y: 0, l1: 1, l2: 1,
+      theta1: atBoundary ? 0 : -60, theta2: atBoundary ? 0 : 120,
+      baseAngle: atBoundary ? 0 : -60, targetAngle: atBoundary ? 180 : -120 });
+  }
+  const initialState = { ...state };
   const $ = id => document.getElementById(id);
   const ids = ['theta1DefinitionCanvas', 'theta2DefinitionCanvas', 'problemCanvas', 'triangleCanvas', 'betaCanvas', 'theta2Canvas', 'radiusBaseCanvas', 'radiusTargetCanvas', 'intersectionsCanvas', 'phiCanvas', 'alphaCanvas', 'shoulderCanvas', 'solutionsCanvas'];
   const canvases = Object.fromEntries(ids.map(id => [id, $(id)]));
@@ -83,7 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function clear(ctx, tr) {
     ctx.clearRect(0, 0, tr.width, tr.height);
-    ctx.fillStyle = '#fcfcfd'; ctx.fillRect(0, 0, tr.width, tr.height);
   }
   function axes(h, tr) {
     h.line({ x: 18, y: tr.oy }, { x: tr.width - 18, y: tr.oy }, '#e4e6e9');
@@ -107,23 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const theta1 = state.l1 >= state.l2 ? targetAngle : targetAngle + Math.PI;
     return { theta1, theta2: Math.PI, ...K.forward(theta1, Math.PI, state.l1, state.l2) };
   }
-  function segment(ctx, a, b, width, fill) {
-    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#30343a'; ctx.lineWidth = width + 5;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    ctx.strokeStyle = fill; ctx.lineWidth = width; ctx.stroke(); ctx.restore();
-  }
-  function joint(h, point, fill, radius = 9) {
-    h.circle(point, radius + 3, '#30343a', '#fff', 2);
-    h.circle(point, radius, '#30343a', fill, 2);
-  }
   function robot(ctx, h, solution, opacity = 1) {
     const o = h.point({ x: 0, y: 0 });
     const e = h.point(solution.elbow);
     const t = h.point(solution.end);
     ctx.save(); ctx.globalAlpha = opacity;
-    segment(ctx, o, e, 18, '#dce1e7');
-    segment(ctx, e, t, 15, '#eef0f3');
-    joint(h, o, '#d6dbe1', 10); joint(h, e, '#d6dbe1', 9);
+    ArmDrawing.canvas(ctx,o,e,t,Math.min(16,Math.max(7,Math.hypot(e.x-o.x,e.y-o.y)*.15)));
     ctx.restore();
   }
   function sideLabel(h, a, b, value, color, normalOffset, fraction = .5) {
@@ -603,7 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
     [['One solution', '一個解'], () => setPolar(outer(), Math.PI / 6)],
     [['Too far', '太遠'], () => setPolar(outer() + .8, Math.PI / 6)],
     [['Too close / centre', '太近／圓心'], () => setPolar(0, 0)],
-    [['Reset', '重設'], () => Object.assign(state, { x: 3.2, y: 1.6, l1: 2.7, l2: 2, branch: 0 })]
+    [['Reset', '重設'], () => Object.assign(state, initialState)]
   ];
   presets.forEach(([names, choose]) => button(examples, names, () => { choose(); update(); }));
   document.querySelectorAll('[data-guide-case]').forEach(control => {

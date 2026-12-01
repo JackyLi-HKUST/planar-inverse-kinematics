@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A forward kinematics challenge: control two joint angles to reach a randomly chosen point.">
+  <meta name="description" content="Control two joint angles and reach as many targets as you can in a 30-second forward kinematics game.">
   <title>Target Challenge — Planar Inverse Kinematics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-plotter-beta">
+  <link rel="stylesheet" href="assets/styles.css?v=timed-challenge">
 </head>
 <body data-page="game">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,10 +17,11 @@
       <p data-i18n="navExplore">EXPLORE</p>
       <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
       <a href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
-      <a class="active" href="game.html" aria-current="page"><span>02</span><b><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></b></a>
-      <a href="ik-plotter.html"><span aria-hidden="true">↳</span><b><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span> <small class="nav-beta">Beta</small></b></a>
-      <a href="guide.html"><span>03</span><b data-i18n="navGuide">How it works</b></a>
-      <a href="about.html"><span>04</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <a class="active" href="game.html" aria-current="page"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
     </nav>
     <div class="sidebar-foot"><button class="language-toggle" type="button" data-language-toggle aria-label="Switch language"><span class="selected">EN</span><span>繁中</span></button><p data-i18n="offline">Works fully offline</p></div>
   </aside>
@@ -30,8 +31,8 @@
       <div>
         <p class="eyebrow"><span data-lang-en>02 · FORWARD KINEMATICS GAME</span><span data-lang-zh>02 · 正運動學遊戲</span></p>
         <h1><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></h1>
-        <p class="lede" data-lang-en>Control both joints to move the gripper’s centre into the target ring. Hold it there briefly to score a point.</p>
-        <p class="lede" data-lang-zh>控制兩個關節，把夾爪中心移進目標圈，短暫停留就能得一分。</p>
+        <p class="lede" data-lang-en>How many targets can you reach in 30 seconds? Steer the gripper into the ring and stay for 0.35 seconds. Each hit earns one point and brings up the next target.</p>
+        <p class="lede" data-lang-zh>30 秒內，你能命中幾個目標？轉動兩個關節，讓夾爪中心在圈內停留 0.35 秒。每命中一次得一分，下一個目標會自動出現。</p>
       </div>
       <a class="quiet-link" href="index.html"><span data-lang-en>Back to Playground</span><span data-lang-zh>返回互動實驗室</span> →</a>
     </header>
@@ -39,8 +40,13 @@
     <div class="playground game-layout">
       <section class="stage-card" aria-labelledby="challenge-board-title">
         <div class="game-stage-bar">
-          <h2 id="challenge-board-title"><span data-lang-en>Challenge board</span><span data-lang-zh>挑戰場地</span></h2>
-          <div class="game-score"><span data-lang-en>Targets hit</span><span data-lang-zh>已命中</span> <strong id="gameScore">0</strong></div>
+          <h2 id="challenge-board-title" class="sr-only"><span data-lang-en>Challenge board</span><span data-lang-zh>挑戰場地</span></h2>
+          <dl class="game-scoreboard">
+            <div><dt><span data-lang-en>Time left</span><span data-lang-zh>剩餘時間</span></dt><dd role="timer" id="gameTime">0:30</dd></div>
+            <div><dt><span data-lang-en>Score</span><span data-lang-zh>得分</span></dt><dd id="gameScore">0</dd></div>
+            <div><dt><span data-lang-en>Personal best</span><span data-lang-zh>最高紀錄</span></dt><dd id="gameBest">0</dd></div>
+          </dl>
+          <button type="button" class="primary-link game-start" id="gameStart"><span data-lang-en>Start round</span><span data-lang-zh>開始挑戰</span></button>
         </div>
         <div class="game-board">
           <svg id="gameBoard" viewBox="-5.45 -5.45 10.9 10.9" role="img" aria-labelledby="gameBoardTitle">
@@ -48,10 +54,13 @@
             <path d="M4.7 0a4.7 4.7 0 1 0-9.4 0a4.7 4.7 0 1 0 9.4 0z M.7 0a.7 .7 0 1 0-1.4 0a.7 .7 0 1 0 1.4 0z" fill-rule="evenodd" class="game-workspace"/>
             <path d="M-5 0H5M0-5V5" class="game-axes"/>
             <text x="5" y="-.16" text-anchor="end">x</text><text x=".12" y="-4.94">y</text>
-            <line id="gameErrorLine" class="game-error-line"/>
-            <circle id="gameTargetRing" class="game-target-ring" r=".24"/>
-            <circle id="gameTargetDot" class="game-target-dot" r=".045"/>
-            <text id="gameTargetLabel" class="game-target-label">T</text>
+            <g id="gameTarget" hidden>
+              <line id="gameErrorLine" class="game-error-line"/>
+              <circle id="gameTargetRing" class="game-target-ring" r=".24"/>
+              <circle id="gameTargetDot" class="game-target-dot" r=".045"/>
+              <text id="gameTargetLabel" class="game-target-label">T</text>
+            </g>
+            <rect x="-.33" y=".15" width=".66" height=".13" rx=".045" class="arm-shoe"/>
             <line id="gameLink1" class="game-link game-link-1" x1="0" y1="0"/>
             <line id="gameLink2" class="game-link game-link-2"/>
             <circle cx="0" cy="0" r=".23" class="game-joint"/><circle cx="0" cy="0" r=".075" class="game-joint-core"/>
@@ -62,6 +71,7 @@
             </g>
           </svg>
         </div>
+        <p class="game-status" id="gameStatus" role="status"></p>
         <div class="game-legend">
           <span><i class="dot target"></i><span data-lang-en>Target T</span><span data-lang-zh>目標 T</span></span>
           <span><i class="dot elbow"></i><span data-lang-en>Gripper centre P</span><span data-lang-zh>夾爪中心 P</span></span>
@@ -93,15 +103,15 @@
           <div><dt><span data-lang-en>Gripper P</span><span data-lang-zh>夾爪 P</span></dt><dd><output id="gamePosition">—</output></dd></div>
           <div><dt><span data-lang-en>Distance |PT|</span><span data-lang-zh>距離 |PT|</span></dt><dd><output id="gameDistance">—</output></dd></div>
         </dl>
-        <p class="game-status" id="gameStatus" role="status"></p>
-        <button type="button" class="primary-link game-next" id="gameNext"><span data-lang-en>New target</span><span data-lang-zh>換一個目標</span><span aria-hidden="true">→</span></button>
         <p class="game-copy game-math"><span data-lang-en>The target is sampled from the reachable region for L₁ = 2.7 and L₂ = 2.0. You choose the angles; forward kinematics computes P.</span><span data-lang-zh>目標從 L₁ = 2.7、L₂ = 2.0 的可達範圍隨機選取。你選擇角度，正運動學算出 P。</span></p>
-        <p class="game-copy game-math"><a href="guide.html"><span data-lang-en>How can we calculate angles that reach the target? →</span><span data-lang-zh>怎樣算出能到達目標的角度？ →</span></a></p>
+        <p class="game-copy game-math"><span data-lang-en>Now give the robot a line to follow. In <a href="ik-plotter.html">IK Plotter</a>, you choose the pen coordinates and the robot calculates the angles.</span><span data-lang-zh>下一步，讓機械臂沿線走。在<a href="ik-plotter.html">畫圖挑戰</a>，由你指定筆尖座標，再由機械臂算出角度。</span></p>
       </section>
     </div>
   </main>
+  <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=learning-route"></script>
   <script src="assets/kinematics.js?v=learning-route"></script>
-  <script src="assets/game.js?v=1"></script>
+  <script src="assets/arm-drawing.js?v=bay-arm"></script>
+  <script src="assets/game.js?v=exam-1"></script>
 </body>
 </html>

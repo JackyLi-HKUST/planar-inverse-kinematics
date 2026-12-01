@@ -6,7 +6,7 @@
   <meta name="description" content="About, technology, references, and acknowledgements for Planar Inverse Kinematics.">
   <title>About &amp; Credits — Planar Inverse Kinematics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-plotter-beta">
+  <link rel="stylesheet" href="assets/styles.css?v=plotter-study">
 </head>
 <body data-page="about">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,10 +20,11 @@
       <p data-i18n="navExplore">EXPLORE</p>
       <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
       <a href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
-      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></b></a>
-      <a href="ik-plotter.html"><span aria-hidden="true">↳</span><b><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span> <small class="nav-beta">Beta</small></b></a>
-      <a href="guide.html"><span>03</span><b data-i18n="navGuide">How it works</b></a>
-      <a class="active" href="about.html"><span>04</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a class="active" href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
       <p data-i18n="navOnPage">ON THIS PAGE</p>
       <a href="#project"><span>·</span><b><span data-lang-en>The project</span><span data-lang-zh>本專題</span></b></a>
       <a href="#technology"><span>·</span><b><span data-lang-en>Technology</span><span data-lang-zh>技術</span></b></a>
@@ -35,10 +36,10 @@
 
   <main id="main" class="main about-main">
     <header class="about-hero" id="project">
-      <p class="eyebrow"><span data-lang-en>04 · ABOUT THIS PROJECT</span><span data-lang-zh>04 · 關於本專題</span></p>
+      <p class="eyebrow"><span data-lang-en>06 · ABOUT THIS PROJECT</span><span data-lang-zh>06 · 關於本專題</span></p>
       <h1><span data-lang-en>Made to make inverse kinematics understandable.</span><span data-lang-zh>把逆運動學變成看得見、想得通的數學。</span></h1>
-      <p class="lede" data-lang-en>Planar Inverse Kinematics is a bilingual mathematics project. A two-link arm shows why one target can have several poses. A three-link arm extends the same geometry to targets with a specified direction.</p>
-      <p class="lede" data-lang-zh>《平面逆運動學》是一個雙語數學專題。先用雙連桿解釋同一目標為甚麼可以有多種姿態，再用相同的幾何方法求解指定末端方向的三連桿問題。</p>
+      <p class="lede" data-lang-en>This bilingual project is for secondary-school students who know coordinates and Pythagoras. Two intersecting circles explain why the pen can reach one point with either elbow. In IK Plotter, students put that second solution to use. They keep a line on the page and change which side of a pier post the arm passes.</p>
+      <p class="lede" data-lang-zh>這個雙語專題為學過座標和勾股定理的中學生而設。兩個圓的交點解釋了為何兩種肘位都能讓筆尖到達同一點。到了畫圖挑戰，第二組解就派上用場了。學生保留原來要畫的直線，改變手臂經過碼頭木柱的哪一側。</p>
       <div class="project-signature">
         <div><span data-lang-en>CREATED BY</span><span data-lang-zh>製作者</span><a href="https://jackyli-hkust.github.io/" target="_blank" rel="noreferrer">Jacky Li ↗</a></div>
         <div><span data-lang-en>COURSE</span><span data-lang-zh>課程</span><strong>MATH3900 · Communicating Mathematics to the Public</strong></div>
@@ -69,9 +70,16 @@
         <h2><span data-lang-en>Ideas, tools and visual references.</span><span data-lang-zh>概念、工具與視覺參考。</span></h2>
       </div>
       <div class="reference-list">
+        <a href="assets/vendor/pdf-lib/LICENSE.md"><span>PDF</span><div><strong>pdf-lib 1.17.1</strong><p data-lang-en>The website creates the certificate in your browser using pdf-lib (MIT licence).</p><p data-lang-zh>網站使用 pdf-lib 在瀏覽器內產生證書（MIT 授權）。</p></div><i>↗</i></a>
+        <a href="https://publish.ust.hk/univ/maps/campus_map_color.pdf"><span>WATERFRONT</span><div><strong>HKUST · Water Sports Center</strong><p data-lang-en>The campus map gives the building’s name. The grey walls, yellow sunshades and slipway in the game illustration follow the reference photographs supplied by the project author.</p><p data-lang-zh>建築名稱依科大校園地圖。遊戲插畫中的灰牆、黃色遮陽板及下水斜道，參考了專題作者提供的照片。</p></div><i>↗</i></a>
+        <a href="https://ssc.hkust.edu.hk/projects/empowering-our-community-for-positive-change/sustainable-smart-campus-pier"><span>SEAFRONT</span><div><strong>HKUST · University Pier</strong><p data-lang-en>Setting for the illustrated pier. The offshore beacon was drawn from the project author’s reference photograph.</p><p data-lang-zh>海濱碼頭的場景參考。海上航標依專題作者提供的參考照片繪製。</p></div><i>↗</i></a>
+        <a href="https://hkust.edu.hk/campus-highlights"><span>CAMPUS ART</span><div><strong>HKUST · Red Bird Sundial</strong><p data-lang-en>Landmark reference for the original Clear Water Bay game illustration.</p><p data-lang-zh>清水灣遊戲原創插畫的紅鳥日晷造型參考。</p></div><i>↗</i></a>
+        <a href="https://cdo.hkust.edu.hk/projects/shaw-auditorium"><span>ARCHITECTURE</span><div><strong>HKUST · Shaw Auditorium</strong><p data-lang-en>The building’s three elliptical tiers inspired the campus silhouette.</p><p data-lang-zh>插畫中的校園建築輪廓參考邵氏禮堂三層橢圓形結構。</p></div><i>↗</i></a>
         <a href="https://github.com/JackyLi-HKUST/planar-inverse-kinematics" target="_blank" rel="noreferrer"><span>SOURCE</span><div><strong>Project source on GitHub</strong><p data-lang-en>Download, inspect or adapt the complete static website and its mathematical tests.</p><p data-lang-zh>下載、查閱或修改完整靜態網站及其數學測試。</p></div><i>↗</i></a>
         <a href="https://github.com/just-the-docs/just-the-docs" target="_blank" rel="noreferrer"><span>LAYOUT</span><div><strong>Just the Docs</strong><p data-lang-en>Inspiration for the persistent sidebar and content-first documentation structure; no source code was copied.</p><p data-lang-zh>左側固定導覽與內容優先文件架構的靈感來源；未複製其原始碼。</p></div><i>↗</i></a>
         <a href="http://robotkinematics.study/" target="_blank" rel="noreferrer"><span>INTERACTION</span><div><strong>Robot Kinematics Simulator</strong><p data-lang-en>Visual and interaction reference for presenting robot kinematics; this project uses an independent implementation.</p><p data-lang-zh>機械臂運動學視覺與互動呈現的參考；本專題採用獨立實作。</p></div><i>↗</i></a>
+        <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/"><span>MATHEMATICS</span><div><strong>Lynch &amp; Park · Modern Robotics</strong><p data-lang-en>Chapter 6 derives the two-link solutions and explains the reachable ring and its boundaries.</p><p data-lang-zh>第六章推導雙連桿的解，解釋可達圓環和邊界。</p></div><i>↗</i></a>
+        <a href="https://motion.cs.illinois.edu/RoboticSystems/Geometry.html#example-applications"><span>MATHEMATICS</span><div><strong>Kris Hauser · Robotic Systems</strong><p data-lang-en>The geometry chapter explains how collision checks filter otherwise valid IK solutions.</p><p data-lang-zh>幾何一章解釋如何透過碰撞檢查，篩選原本能到達目標的逆運動學解。</p></div><i>↗</i></a>
         <a href="https://developers.openai.com/learn/codex" target="_blank" rel="noreferrer"><span>DEVELOPMENT</span><div><strong>OpenAI Codex</strong><p data-lang-en>Official information about the coding assistant used during development.</p><p data-lang-zh>開發過程中所使用程式協作工具的官方資料。</p></div><i>↗</i></a>
         <a href="https://www.math.hkust.edu.hk/people/faculty/profile/masyleung/" target="_blank" rel="noreferrer"><span>COURSE</span><div><strong>HKUST · MATH3900</strong><p data-lang-en>Course context: Communicating Mathematics to the Public, taught by Prof. Shing-Yu Leung.</p><p data-lang-zh>課程背景：梁承裕教授任教的「向公眾傳達數學」MATH3900。</p></div><i>↗</i></a>
       </div>
@@ -79,6 +87,11 @@
         <strong><span data-lang-en>Mathematical basis</span><span data-lang-zh>數學基礎</span></strong>
         <p data-lang-en>The two-link guide uses circle intersections, the triangle inequality and the law of cosines. The three-link guide finds the wrist from the desired tip position and direction, then applies the two-link result.</p>
         <p data-lang-zh>雙連桿教學使用圓的交點、三角不等式和餘弦定理。三連桿教學先由指定的末端位置和方向求出手腕位置，再套用雙連桿的結果。</p>
+      </div>
+      <div class="math-basis">
+        <strong><span data-lang-en>Access</span><span data-lang-zh>無障礙使用</span></strong>
+        <p data-lang-en>Add or reorder blocks with buttons or use the text editor. The plotter respects reduced-motion settings. The same example is available with labelled figures and written explanations. <a href="worked-example.html">Read the static version</a>.</p>
+        <p data-lang-zh>可以用按鈕加入及排列積木，也可以用文字編輯器。畫圖挑戰會配合減少動態效果的設定。相同例子亦有附標籤和文字說明的<a href="worked-example.html">靜態版本</a>。</p>
       </div>
     </section>
 
@@ -89,8 +102,8 @@
       </div>
       <div class="ack-grid">
         <article><h3><span data-lang-en>Authorship</span><span data-lang-zh>作者責任</span></h3><p data-lang-en>Concept, mathematical direction, content decisions and final review by Jacky Li. The author remains responsible for the mathematical accuracy and submitted work.</p><p data-lang-zh>專題概念、數學方向、內容取捨與最終審閱由 Jacky Li 負責；作者對數學準確性及提交作品承擔最終責任。</p></article>
-        <article><h3><span data-lang-en>Development assistance</span><span data-lang-zh>開發協助</span></h3><p data-lang-en>OpenAI Codex assisted with implementation, interface iteration, testing and documentation. Its output was reviewed and revised as part of the project process.</p><p data-lang-zh>OpenAI Codex 協助程式實作、介面迭代、測試與文件整理；其輸出在專題製作過程中經過審閱與修改。</p></article>
-        <article><h3><span data-lang-en>Media credits</span><span data-lang-zh>媒體來源</span></h3><p><a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ robot demonstration</span><span data-lang-zh>MEReQ 機械臂示範</span></a> · Yuxin Chen, Chen Tang et al., CoRL 2025. <a href="https://www.youtube.com/watch?v=Cog_cH90_80&amp;t=81s"><span data-lang-en>Official video and preview image</span><span data-lang-zh>官方影片及預覽圖</span></a> · <a href="https://thomaschen98.github.io/images/mereq.gif"><span data-lang-en>Original animation</span><span data-lang-zh>原始動圖</span></a>.</p><p><a href="https://commons.wikimedia.org/wiki/File:Robot_Arm_(NIH_BioArt_457).png" target="_blank" rel="noreferrer">NIAID / Ryan Kissinger</a> · <span data-lang-en>Robot arm illustration, U.S. public domain.</span><span data-lang-zh>機械臂插圖，美國公有領域。</span></p></article>
+        <article><h3><span data-lang-en>Development assistance</span><span data-lang-zh>開發協助</span></h3><p data-lang-en>OpenAI Codex assisted with the block editor, collision simulation, bilingual copy and automated checks. The worked example lists the assumptions and gives coordinates for checking the result.</p><p data-lang-zh>OpenAI Codex 協助實作積木編輯器與碰撞模擬，亦協助雙語文字和自動測試。圖解列明模型假設及可用來覆核結果的座標。</p></article>
+        <article><h3><span data-lang-en>Media credits</span><span data-lang-zh>媒體來源</span></h3><p><span data-lang-en>The opening <a href="introduction.html">I K animation</a> was created for this project. Each frame uses the same two-link equations as the Playground.</span><span data-lang-zh>導論的 <a href="introduction.html">I K 動畫</a>為本專題製作，每一幀都使用互動實驗室的雙連桿方程。</span></p><p><a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ robot demonstration</span><span data-lang-zh>MEReQ 機械臂示範</span></a> · Yuxin Chen, Chen Tang et al., CoRL 2025. <a href="https://www.youtube.com/watch?v=Cog_cH90_80&amp;t=81s"><span data-lang-en>Official video and preview image</span><span data-lang-zh>官方影片及預覽圖</span></a> · <a href="https://thomaschen98.github.io/images/mereq.gif"><span data-lang-en>Original animation</span><span data-lang-zh>原始動圖</span></a>.</p><p><a href="https://commons.wikimedia.org/wiki/File:Robot_Arm_(NIH_BioArt_457).png" target="_blank" rel="noreferrer">NIAID / Ryan Kissinger</a> · <span data-lang-en>Robot arm illustration, U.S. public domain.</span><span data-lang-zh>機械臂插圖，美國公有領域。</span></p></article>
       </div>
     </section>
 

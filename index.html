@@ -6,7 +6,7 @@
   <meta name="description" content="An interactive bilingual introduction to forward and inverse kinematics for a 2-DOF planar robot arm.">
   <title>Planar Inverse Kinematics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-plotter-beta">
+  <link rel="stylesheet" href="assets/styles.css?v=white-diagrams">
 </head>
 <body data-page="playground">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,10 +20,11 @@
       <p data-i18n="navExplore">EXPLORE</p>
       <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
       <a class="active" href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
-      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></b></a>
-      <a href="ik-plotter.html"><span aria-hidden="true">↳</span><b><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span> <small class="nav-beta">Beta</small></b></a>
-      <a href="guide.html"><span>03</span><b data-i18n="navGuide">How it works</b></a>
-      <a href="about.html"><span>04</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
       <p data-i18n="navOnPage">ON THIS PAGE</p>
       <a href="#playground"><span>↳</span><b data-i18n="navLiveModel">Live model</b></a>
       <a href="#reading"><span>↳</span><b data-i18n="navReading">Reading the maths</b></a>
@@ -39,7 +40,11 @@
       <div>
         <p class="eyebrow"><span data-lang-en>01 · EXPLORE</span><span data-lang-zh>01 · 動手探索</span></p>
         <h1 data-i18n="homeTitle">How does a robot arm reach a point?</h1>
-        <p class="lede"><span data-lang-en>Drag the red target, then switch the elbow branch. Can two different arm poses reach the very same point?</span><span data-lang-zh>拖動紅色目標，再切換肘部分支。兩種不同姿態能到達同一個點嗎？</span></p>
+        <p class="lede"><span data-lang-en>Try both elbows at the same red target. The pen lands on the same dot. Where would you place a post so that it gets in the way of just one pose?</span><span data-lang-zh>固定紅色目標，試試兩個肘位。筆尖都落在同一點。如果要放一根木柱，只擋住其中一種姿態，你會放在哪裏？</span></p>
+        <nav class="lesson-jumps" aria-label="Related activities / 延伸活動">
+          <a href="ik-plotter.html#obstacle"><span data-lang-en>Test your prediction at the pier</span><span data-lang-zh>到碼頭關驗證你的想法</span></a>
+          <a href="worked-example.html"><span data-lang-en>Read the illustrated version</span><span data-lang-zh>閱讀靜態圖解</span></a>
+        </nav>
       </div>
       <a class="quiet-link" href="guide.html"><span data-i18n="learnLink">See the derivation</span> <span aria-hidden="true">→</span></a>
     </header>
@@ -106,7 +111,7 @@
           <div id="ikFormula">
             <p id="ikSpecial" hidden><span data-lang-en>At the origin with equal links, θ₁ is free and θ₂ = 180°.</span><span data-lang-zh>兩段等長而目標在原點時，θ₁ 可以任意選擇，θ₂ = 180°。</span></p>
             <div id="ikRegular">
-            <p>c₂ = <span class="fraction"><span>x² + y² − L₁² − L₂²</span><span>2L₁L₂</span></span></p>
+            <p>cos θ₂ = c₂ = <span class="fraction"><span>x² + y² − L₁² − L₂²</span><span>2L₁L₂</span></span></p>
             <p class="substitution" id="c2Substitution">= (12.80 − 7.29 − 4.00) / 10.80</p>
             <p class="result">θ₂ = <strong id="theta2Result">77.3°</strong></p>
             <p>θ₁ = atan2(y,x) − atan2(L₂sinθ₂, L₁+L₂cosθ₂)</p>
@@ -138,13 +143,15 @@
       </div>
       <nav class="lesson-route" aria-label="Learning route">
         <a href="guide.html"><small>2R</small><span data-lang-en>Why two poses?</span><span data-lang-zh>為甚麼有兩種姿態？</span><i aria-hidden="true">→</i></a>
-        <a href="guide-three.html"><small>3R</small><span data-lang-en>What changes with three links?</span><span data-lang-zh>多一段連桿會怎樣？</span><i aria-hidden="true">→</i></a>
+        <a href="ik-plotter.html"><small>IK</small><span data-lang-en>Program a path for the whole arm</span><span data-lang-zh>為整支手臂編一條走得通的路</span><i aria-hidden="true">→</i></a>
       </nav>
     </section>
   </main>
 
+  <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=learning-route"></script>
   <script src="assets/kinematics.js?v=learning-route"></script>
-  <script src="assets/playground.js?v=learning-route"></script>
+  <script src="assets/arm-drawing.js?v=bay-arm"></script>
+  <script src="assets/playground.js?v=bay-arm"></script>
 </body>
 </html>

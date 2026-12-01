@@ -10,7 +10,7 @@
 .three-lesson a:not(.primary-link) { color: #345bca; text-underline-offset: 3px; }
 .three-lesson .math-block p { color: var(--ink); }
 .three-demo .demo-title { flex-wrap: wrap; }
-#three-diagram { display: block; width: 100%; max-height: 330px; background: #f9fafc; }
+#three-diagram { display: block; width: 100%; max-height: 330px; }
 #three-diagram text { fill: #354156; font: 700 .16px ui-monospace, monospace; }
 #three-diagram .three-wrist-label { fill: #284ba5; }
 #three-diagram .three-tip-label { fill: #b73b26; }
@@ -18,12 +18,13 @@
 .three-axes { fill: none; stroke: #cdd7ea; stroke-width: .014; }
 .three-circle { fill: none; stroke: #8594b2; stroke-width: .021; stroke-dasharray: .075 .06; }
 .three-ghost { fill: none; stroke: var(--reference); stroke-width: .029; stroke-dasharray: .06 .045; }
-.three-front { fill: none; stroke: var(--branch-plus); stroke-width: .085; stroke-linecap: round; stroke-linejoin: round; }
-#three-diagram[data-branch="negative"] .three-front { stroke: var(--branch-minus); }
-#three-diagram[data-branch="straight"] .three-front { stroke: var(--ink); }
-.three-tail { stroke: var(--link-two); stroke-width: .065; stroke-linecap: round; }
+#three-first, #three-second, .three-tail { stroke-linecap: round; }
+#three-first { stroke: var(--link-one); stroke-width: .11; }
+#three-second { stroke: var(--link-two); stroke-width: .088; }
+.three-tail { stroke: #408678; stroke-width: .065; }
+.three-pin { fill: var(--arm-metal); }
 .three-unreachable .three-tail { stroke-dasharray: .09 .065; stroke-width: .034; }
-.three-base { fill: #26334c; stroke: white; stroke-width: .02; }
+.three-base { fill: var(--arm-inlay); stroke: var(--arm-metal); stroke-width: .02; }
 .three-wrist { fill: var(--wrist); stroke: white; stroke-width: .024; }
 .three-tip { fill: var(--target); stroke: white; stroke-width: .024; }
 .three-hidden { display: none; }

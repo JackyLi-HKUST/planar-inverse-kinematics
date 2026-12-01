@@ -6,7 +6,7 @@
   <meta name="description" content="Why forward and inverse kinematics matter in robotics, introduced through an approachable 2-DOF planar robot arm.">
   <title>Introduction — Planar Inverse Kinematics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-plotter-beta">
+  <link rel="stylesheet" href="assets/styles.css?v=ik-title">
 </head>
 <body data-page="introduction">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,12 +20,14 @@
       <p data-i18n="navExplore">EXPLORE</p>
       <a class="active" href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
       <a href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
-      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></b></a>
-      <a href="ik-plotter.html"><span aria-hidden="true">↳</span><b><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span> <small class="nav-beta">Beta</small></b></a>
-      <a href="guide.html"><span>03</span><b data-i18n="navGuide">How it works</b></a>
-      <a href="about.html"><span>04</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
       <p data-i18n="navOnPage">ON THIS PAGE</p>
       <a href="#why"><span>·</span><b><span data-lang-en>The inverse problem</span><span data-lang-zh>逆問題</span></b></a>
+      <a href="#lab-example"><span>·</span><b><span data-lang-en>A robot in the lab</span><span data-lang-zh>實驗室裡的機械臂</span></b></a>
       <a href="#fk-ik"><span>·</span><b><span data-lang-en>FK and IK</span><span data-lang-zh>FK 與 IK</span></b></a>
       <a href="#workflow"><span>·</span><b><span data-lang-en>The mathematical journey</span><span data-lang-zh>數學推理路線</span></b></a>
       <a href="#scope"><span>·</span><b><span data-lang-en>What we will learn</span><span data-lang-zh>我們會學甚麼</span></b></a>
@@ -40,23 +42,27 @@
     <header class="intro-hero">
       <div class="intro-hero-copy">
         <p class="eyebrow"><span data-lang-en>00 · INTRODUCTION</span><span data-lang-zh>00 · 導論</span></p>
-        <h1><span data-lang-en>How does reaching a point become an inverse problem?</span><span data-lang-zh>「到達一個點」為何是一個逆問題？</span></h1>
-        <p class="lede" data-lang-en>A robot arm gives us a concrete way to study functions and their inverses. Joint angles determine a position easily; reversing that relationship raises richer questions about existence, uniqueness and multiple solutions.</p>
-        <p class="lede" data-lang-zh>機械臂提供了一個具體情境，讓我們研究函數與逆問題。由關節角度求位置很直接；反過來由位置求角度，卻會引出解是否存在、是否唯一，以及為何會有多個解。</p>
+        <h1><span data-lang-en>Which angles reach this point?</span><span data-lang-zh>要碰到這一點，關節該轉多少？</span></h1>
+        <p class="lede" data-lang-en>To write an I, the pen has to follow a straight line while both joints turn. Pick a point on that line. Could the elbow sit somewhere else and still put the pen at exactly the same spot?</p>
+        <p class="lede" data-lang-zh>寫 I 的直畫時，筆尖走的是直線，兩個關節卻一直在轉。選定線上的一點：如果把肘部移到另一側，筆尖還能碰到同一點嗎？</p>
         <div class="intro-actions">
           <a class="primary-link" href="index.html"><span data-lang-en>Open the playground</span><span data-lang-zh>開啟互動實驗室</span><span aria-hidden="true">→</span></a>
           <a class="quiet-link" href="guide.html"><span data-lang-en>Read the derivation</span><span data-lang-zh>閱讀數學推導</span><span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="intro-hero-media">
-        <div class="intro-demo-frame">
-          <img id="mereq-fallback" src="assets/robot-arm-nih.png" alt="Illustration of a multi-jointed industrial robot arm" width="960" height="715">
-          <img id="mereq-preview" src="https://i.ytimg.com/vi/Cog_cH90_80/maxresdefault.jpg" referrerpolicy="no-referrer" alt="A yellow robot arm positions its tool near the base of a green bottle" width="1280" height="720" hidden>
-          <iframe id="mereq-player" title="MEReQ bottle-pushing experiment / MEReQ 推瓶實驗" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
-        </div>
+      <figure class="intro-title-film" aria-describedby="title-film-description">
+        <video id="ik-title-film" muted playsinline preload="none" poster="assets/ik-title-poster.png" width="1280" height="700" aria-labelledby="title-film-description">
+          <source src="assets/ik-title.mp4" type="video/mp4">
+          <img src="assets/ik-title-poster.png" alt="I K" width="1280" height="700">
+        </video>
         <figcaption>
-          <a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ · Yuxin Chen et al. · CoRL 2025 ↗</span><span data-lang-zh>MEReQ · Yuxin Chen 等 · CoRL 2025 ↗</span></a>
+          <div class="title-angles"><span><i>θ₂</i> <span data-lang-en>pen elbow</span><span data-lang-zh>筆臂肘角</span></span><span><i>γ</i> <span data-lang-en>jaw opening</span><span data-lang-zh>夾爪開合角</span></span></div>
+          <div class="title-film-controls">
+            <button id="title-play" type="button" aria-controls="ik-title-film" hidden><span data-lang-en>Play</span><span data-lang-zh>播放</span></button>
+            <a id="title-file" href="assets/ik-title.mp4" target="_blank" rel="noopener"><span data-lang-en>Open MP4</span><span data-lang-zh>開啟 MP4</span></a>
+          </div>
         </figcaption>
+        <p class="sr-title-description" id="title-film-description"><span data-lang-en>A pen arm writes I and K. A second arm closes its jaws on the red pin, moves K alongside I, then releases it. The readings show the pen arm’s signed elbow angle and the angle between the two jaws.</span><span data-lang-zh>一支機械臂寫出 I 和 K。另一支機械臂夾住紅色圓銷，把 K 移到 I 旁邊對齊，再鬆開。讀數分別顯示筆臂的有向肘角和兩爪之間的夾角。</span></p>
       </figure>
     </header>
 
@@ -68,8 +74,25 @@
       <div class="why-grid">
         <article><span class="intro-number">01</span><h3><span data-lang-en>Build a mathematical model</span><span data-lang-zh>建立數學模型</span></h3><p data-lang-en>Two link lengths and two angles determine a point in the plane. The physical arm becomes a map from an angle pair to a coordinate pair.</p><p data-lang-zh>兩條連桿的長度與兩個角度可決定平面上一個點。機械臂因而變成一個由角度對映射至座標對的數學模型。</p></article>
         <article><span class="intro-number">02</span><h3><span data-lang-en>The forward map is single-valued</span><span data-lang-zh>正向映射是單值的</span></h3><p data-lang-en>Every chosen pair (θ₁,θ₂) produces exactly one end point (x,y). This is a familiar function: one input gives one output.</p><p data-lang-zh>每一組 (θ₁,θ₂) 都只會產生一個末端位置 (x,y)。這是熟悉的函數概念：一個輸入對應一個輸出。</p></article>
-        <article><span class="intro-number">03</span><h3><span data-lang-en>The inverse is a relation</span><span data-lang-zh>逆向未必是單值函數</span></h3><p data-lang-en>Starting from (x,y), there may be two angle pairs, one boundary pair, or no pair at all. IK therefore asks about existence and number of preimages—not only calculation.</p><p data-lang-zh>從 (x,y) 反求時，可能對應兩組角度、邊界上的一組，或完全沒有。因此 IK 不只是計算，還在研究原像是否存在及其數量。</p></article>
+        <article><span class="intro-number">03</span><h3><span data-lang-en>One point can have two answers</span><span data-lang-zh>一個點可以有兩組答案</span></h3><p data-lang-en>With two unequal links, a point inside the reachable ring gives two poses. On either boundary they merge into one. Outside the ring there is no solution.</p><p data-lang-zh>兩段連桿長度不同時，可達圓環內的點有兩種姿態。在圓環的內外邊界，兩種姿態合而為一。圓環以外則無解。</p></article>
       </div>
+    </section>
+
+    <section class="intro-section lab-example" id="lab-example" aria-labelledby="lab-title">
+      <div class="intro-section-heading">
+        <p class="eyebrow"><span data-lang-en>IN THE LAB</span><span data-lang-zh>實驗室示例</span></p>
+        <h2 id="lab-title"><span data-lang-en>Where should the tool meet the bottle?</span><span data-lang-zh>工具應該在哪裏碰到瓶子？</span></h2>
+        <p class="lede" data-lang-en>Watch the tool in the MEReQ experiment. Before it can push the bottle, it has to reach a point on its side. That first contact gives us a smaller mathematical question to study on paper: which joint angles put the tip there?</p>
+        <p class="lede" data-lang-zh>留意 MEReQ 實驗裡的工具。要推動瓶子，工具得先碰到瓶身的一點。只看接觸的一刻，就有一個可以在紙上研究的問題：哪一組角度能讓末端到達那裏？</p>
+      </div>
+      <figure class="lab-film">
+        <div class="intro-demo-frame">
+          <p id="mereq-offline" class="lab-offline"><span data-lang-en>The tool meets the side of the bottle near its base. The research film is available online.</span><span data-lang-zh>工具在瓶身近底部的位置接觸瓶子。研究影片可連線觀看。</span></p>
+          <img id="mereq-preview" data-src="https://i.ytimg.com/vi/Cog_cH90_80/maxresdefault.jpg" referrerpolicy="no-referrer" alt="" width="1280" height="720" aria-labelledby="lab-still-description" hidden>
+          <iframe id="mereq-player" title="MEReQ bottle-pushing experiment / MEReQ 推瓶實驗" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
+        </div>
+        <figcaption><span class="sr-title-description" id="lab-still-description"><span data-lang-en>A yellow industrial arm touches a green bottle near its base.</span><span data-lang-zh>黃色機械臂從側面接觸綠色瓶子的底部。</span></span><a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ · Yuxin Chen et al. · CoRL 2025 ↗</span><span data-lang-zh>MEReQ · Yuxin Chen 等 · CoRL 2025 ↗</span></a></figcaption>
+      </figure>
     </section>
 
     <section class="intro-section fkik-section" id="fk-ik">
@@ -90,15 +113,15 @@
           <span class="kinematics-tag">IK · INVERSE</span>
           <h3><span data-lang-en>Position → angles</span><span data-lang-zh>位置 → 角度</span></h3>
           <div class="mapping"><b>(x,y)</b><span>→</span><b>(θ₁, θ₂)</b></div>
-          <p data-lang-en>If the desired position is known, IK finds joint angles that reach it. This direction is more subtle: the target may have two solutions, one solution, or no solution.</p>
-          <p data-lang-zh>若已知希望位置，IK 反求能到達該處的關節角度。這個方向更複雜：一個目標可能有兩個解、一個解，也可能沒有解。</p>
-          <p class="question">F⁻¹(x,y) = { (θ₁,θ₂) }</p>
+          <p data-lang-en>If the desired position is known, IK finds all joint-angle pairs that reach it, counting angles that differ by a full turn as the same.</p>
+          <p data-lang-zh>如果已知目標位置，IK 就找出所有能到達該處的角度組合。相差整圈的角度視為相同。</p>
+          <p class="question">{ (θ₁, θ₂) : F(θ₁, θ₂) = (x, y) }</p>
         </article>
       </div>
       <div class="ik-importance">
-        <strong><span data-lang-en>The central mathematical asymmetry</span><span data-lang-zh>這兩個方向並不對稱</span></strong>
-        <p data-lang-en>FK substitutes numbers into formulas and always produces one point. IK must first test whether a solution exists, then choose between branches when several solutions exist. This makes inverse kinematics a compact study of inverse problems, domains, geometry and multiplicity.</p>
-        <p data-lang-zh>FK 把數值代入公式，一定產生一個點。IK 卻必須先判斷解是否存在；若有多個解，還要分開不同分支。因此它是一個精簡而完整的逆問題例子，連結定義域、幾何與解的重數。</p>
+        <strong><span data-lang-en>Why the second answer matters</span><span data-lang-zh>為甚麼第二組解很重要？</span></strong>
+        <p data-lang-en>Both poses can reach the same point, yet an obstacle may block one pose and leave room for the other. <a href="ik-plotter.html#obstacle">Try drawing the same line with both elbows.</a></p>
+        <p data-lang-zh>兩種姿態都能到達同一點，但障礙物可能只擋住其中一種。<a href="ik-plotter.html#obstacle">試用兩種肘位畫同一條線。</a></p>
       </div>
     </section>
 
@@ -133,9 +156,10 @@
         <div class="scope-list">
           <article><b><span data-lang-en>Geometry we use</span><span data-lang-zh>會用到的幾何</span></b><p><span data-lang-en>Pythagoras, circles and intersections, the law of cosines, and basic trigonometry.</span><span data-lang-zh>勾股定理、圓與交點、餘弦定理，以及基礎三角學。</span></p></article>
           <article><b><span data-lang-en>Questions we answer</span><span data-lang-zh>我們會回答的問題</span></b><p><span data-lang-en>Can the arm reach the target? Which angles work? Why can there be two answers—or none?</span><span data-lang-zh>機械臂能否到達目標？哪些角度有效？為何會有兩個解，甚至沒有解？</span></p></article>
-          <article><b><span data-lang-en>How we learn</span><span data-lang-zh>學習方式</span></b><p><span data-lang-en>Drag a target, watch the geometry change, then follow an interactive notebook that derives the equations.</span><span data-lang-zh>先拖動目標並觀察幾何變化，再用互動筆記逐步推導公式。</span></p></article>
+          <article><b><span data-lang-en>From one point to a drawing</span><span data-lang-zh>從一個點到一幅畫</span></b><p><span data-lang-en>Find the two elbow positions in the Playground. In <a href="ik-plotter.html">IK Plotter</a>, choose a route through the reachable ring and an elbow position that leaves room for both links.</span><span data-lang-zh>先在互動實驗室找出兩個肘位，再到<a href="ik-plotter.html">畫圖挑戰</a>編一條能在可達圓環內走完的路，並選擇讓兩段連桿都能通過的肘位。</span></p></article>
           <article><b><span data-lang-en>One extra link</span><span data-lang-zh>多一段連桿</span></b><p><span data-lang-en>Learn to <a href="guide-three.html">solve a three-link arm</a> when the tip position and direction are both specified.</span><span data-lang-zh>當末端的位置和方向都已知時，學習怎樣<a href="guide-three.html">求出三連桿的關節角度</a>。</span></p></article>
         </div>
+        <p class="reading-check"><button type="button" class="lesson-button" data-read="intro"><span data-lang-en>Mark as read</span><span data-lang-zh>標記為已讀</span></button></p>
         <div class="intro-actions closing-actions">
           <a class="primary-link" href="index.html"><span data-lang-en>Try the 2-DOF playground</span><span data-lang-zh>開始 2-DOF 互動實驗</span><span aria-hidden="true">→</span></a>
           <a class="quiet-link" href="guide.html"><span data-lang-en>Then explain the maths</span><span data-lang-zh>再理解背後數學</span><span aria-hidden="true">→</span></a>
@@ -149,7 +173,8 @@
     </footer>
   </main>
 
+  <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=learning-route"></script>
-  <script src="assets/introduction.js?v=mereq-film"></script>
+  <script src="assets/introduction.js?v=release-film"></script>
 </body>
 </html>

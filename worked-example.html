@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Point, Two Elbows — Planar Inverse Kinematics</title>
+  <meta name="description" content="An illustrated, script-free example showing why two planar arm poses that reach the same point can behave differently near an obstacle.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=white-diagrams">
+  <link rel="stylesheet" href="assets/ik-plotter.css?v=branch-blocks">
+  <noscript><style>
+    html[lang="en"] [data-lang-zh] { display: revert; }
+    html[lang="en"] .static-lesson span[data-lang-zh] { display: block; }
+    .static-nav .language-toggle { display: none; }
+  </style></noscript>
+</head>
+<body>
+  <main class="static-lesson" id="main">
+    <header>
+      <nav class="static-nav" aria-label="Related pages / 相關頁面">
+        <a href="index.html">Planar Inverse Kinematics</a>
+        <a href="ik-plotter.html#obstacle"><span data-lang-en>Try the challenge</span><span data-lang-zh>試玩挑戰</span></a>
+        <button type="button" class="language-toggle" data-language-toggle aria-label="Switch language"><span>EN</span><span>繁中</span></button>
+      </nav>
+      <p class="eyebrow"><span data-lang-en>Illustrated walkthrough</span><span data-lang-zh>靜態圖解</span></p>
+      <h1><span data-lang-en>Same point, two elbows</span><span data-lang-zh>同一點，兩種肘位</span></h1>
+      <p class="lede" data-lang-en>Both poses put the pen at the same point. Before reading on, predict which pose would hit the post.</p>
+      <p class="lede" data-lang-zh>兩種姿態都把筆尖放在同一點。往下讀之前，先猜哪一種姿態會撞上圓柱。</p>
+    </header>
+
+    <figure class="static-figure">
+      <svg viewBox="0 0 490 285" role="img" aria-labelledby="static-arm-title static-arm-desc">
+        <title id="static-arm-title">Two arm poses at the same point / 同一目標的兩種姿態</title>
+        <desc id="static-arm-desc">Both arms join O to B. The upper arm crosses the circular post; the lower arm clears it. / 兩種姿態皆連接 O 和 B，上方連桿穿過圓柱，下方連桿避開圓柱。</desc>
+        <rect width="490" height="285" fill="white"/>
+        <path d="M40 145H448M65 36V248" stroke="#aebacc" stroke-width="1.5"/>
+        <path d="M286 145H405" stroke="#08796d" stroke-width="3" stroke-dasharray="5 5"/>
+        <circle cx="218" cy="64.25" r="24.65" fill="#e69b7f" stroke="#843926" stroke-width="2"/>
+        <path d="M65 145L270 41.7L405 145" fill="none" stroke="#788a91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 5"/>
+        <g fill="none" stroke-linecap="round"><path d="M65 145L270 248.3" stroke="#426779" stroke-width="11"/><path d="M270 248.3L405 145" stroke="#a86628" stroke-width="8"/><path d="M106 165.7L221 223.6M297 227.6L372.6 169.8" stroke="#f7efdb" stroke-width="1.6"/></g>
+        <g fill="white" stroke="#302e38" stroke-width="2">
+          <circle cx="65" cy="145" r="6"/><circle cx="405" cy="145" r="6"/>
+          <circle cx="270" cy="41.7" r="5"/><circle cx="270" cy="248.3" r="5"/>
+        </g>
+        <g fill="#232c3a" font-size="14" font-family="ui-monospace, monospace">
+          <text x="45" y="169">O</text><text x="279" y="134">A</text><text x="415" y="139">B</text>
+          <text x="281" y="38">E₁</text><text x="282" y="257">E₂</text><text x="447" y="135">x</text>
+          <text x="73" y="35">y</text><text x="206" y="39">C</text>
+        </g>
+      </svg>
+      <figcaption>
+        <span data-lang-en>The dashed arm has its elbow at E₁. The solid arm has its elbow at E₂. C is the centre of the post. Both poses end at B = (4, 0).</span>
+        <span data-lang-zh>虛線手臂的肘點是 E₁，實線手臂的肘點是 E₂。C 是圓柱的圓心。兩種姿態的末端都是 B = (4, 0)。</span>
+      </figcaption>
+    </figure>
+
+    <section>
+      <h2><span data-lang-en>Why are there two poses?</span><span data-lang-zh>為甚麼有兩種姿態？</span></h2>
+      <p data-lang-en>The elbow must be 2.7 units from the base O and 2.0 units from the pen B. Draw a circle for each distance. The elbow can sit at either intersection. Here the two elbows are about (2.41, 1.21) and (2.41, −1.21).</p>
+      <p data-lang-zh>肘點離底座 O 必須是 2.7 單位，離筆尖 B 必須是 2.0 單位。分別畫出這兩個圓，兩個交點都可以當肘點。這裏的肘點約在 (2.41, 1.21) 和 (2.41, −1.21)。</p>
+    </section>
+    <section>
+      <h2><span data-lang-en>What does the post change?</span><span data-lang-zh>圓柱改變了甚麼？</span></h2>
+      <p data-lang-en>The post has centre C = (1.8, 0.95) and radius 0.29. At B, the upper first link’s centreline passes about 0.04 units from C, so it crosses the post. The lower links lie at or below the x-axis, while the post stays above it. The lower pose can also follow the whole segment from A = (2.6, 0) to B. Reflect the post across the x-axis and the result reverses.</p>
+      <p data-lang-zh>圓柱的圓心 C = (1.8, 0.95)，半徑是 0.29。筆尖到達 B 時，上方第一段連桿的中心線離 C 最近約 0.04 單位，所以穿過圓柱。下方兩段連桿位於 x 軸或其下方，圓柱則在 x 軸上方。下方姿態也能走完整段 A = (2.6, 0) 到 B 的路。若把圓柱移到 x 軸的鏡像位置，結果就會反過來。</p>
+      <p><code>MOVE 2.6 0<br>DRAW 4 0</code></p>
+    </section>
+    <section>
+      <h2><span data-lang-en>When do you need a different path?</span><span data-lang-zh>甚麼時候要改的是路線？</span></h2>
+      <p data-lang-en>In the fishing challenge, try moving from the fish at (−3.6, −1.45) straight to (0, 0.75). Each endpoint lies in the reachable ring. Partway along the line, though, the pen comes within 0.64 units of O (rounded). Even fully folded, the links can only get as close as 2.7 − 2.0 = 0.70. Either elbow runs out of reach there. Add a waypoint so each segment skirts the hole.</p>
+      <p data-lang-zh>在收魚關，試從魚的位置 (−3.6, −1.45) 直達 (0, 0.75)。兩個端點都在可達圓環內，但線段途中離 O 最近只有約 0.64。手臂即使完全摺起，末端離 O 仍有 2.7 − 2.0 = 0.70。那一小段用哪個肘位都走不通，需要加一個中途點，讓每一段都繞過圓洞。</p>
+      <p><a href="ik-plotter.html#fishing"><span data-lang-en>Try a waypoint on the way back with the fish</span><span data-lang-zh>試試在運魚途中加一個中途點</span></a></p>
+      <p data-lang-en>The game models a flat arm with freely rotating joints and round links. For obstacle levels it checks poses at intervals of at most 0.02 units along the pen path. This is a simulation of the geometry; narrow contacts can fall between samples.</p>
+      <p data-lang-zh>遊戲以平面、可自由旋轉的關節及圓角連桿為模型。障礙關每隔最多 0.02 單位檢查一次連桿的位置，極短的接觸可能落在兩個取樣點之間。</p>
+    </section>
+    <footer class="static-nav">
+      <a href="guide.html"><span data-lang-en>Read the angle derivation</span><span data-lang-zh>閱讀角度推導</span></a>
+      <a href="about.html#references"><span data-lang-en>Sources and credits</span><span data-lang-zh>來源與鳴謝</span></a>
+    </footer>
+  </main>
+  <script src="assets/i18n.js?v=learning-route"></script>
+</body>
+</html>

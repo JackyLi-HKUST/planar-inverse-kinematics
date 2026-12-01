@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five short questions on planar inverse kinematics and a downloadable project completion certificate.">
+  <title>Exam — Planar Inverse Kinematics</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=plotter-study">
+  <link rel="stylesheet" href="assets/exam.css?v=notebook-exam">
+</head>
+<body data-page="exam">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html" aria-label="Planar Inverse Kinematics home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong data-i18n="brand">Planar Inverse Kinematics</strong><small>MATH3900 · GEOMETRY OF IK</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <p data-i18n="navExplore">EXPLORE</p>
+      <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
+      <a href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a class="active" aria-current="page" href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <p data-i18n="navOnPage">ON THIS PAGE</p>
+      <a href="#questions"><span>·</span><b><span data-lang-en>Questions</span><span data-lang-zh>題目</span></b></a>
+      <a href="#certificate"><span>·</span><b><span data-lang-en>Certificate</span><span data-lang-zh>完成證書</span></b></a>
+    </nav>
+    <div class="sidebar-foot"><button class="language-toggle" type="button" data-language-toggle aria-label="Switch language"><span class="selected">EN</span><span>繁中</span></button><p data-i18n="offline">Works fully offline</p></div>
+  </aside>
+
+  <main id="main" class="main">
+    <div class="exam-page">
+      <header class="exam-hero">
+        <p class="eyebrow"><span data-lang-en>05 · EXAM</span><span data-lang-zh>05 · 小測驗</span></p>
+        <h1><span data-lang-en>Which angles reach the target?</span><span data-lang-zh>哪一組角度能到達目標？</span></h1>
+        <p class="lede"><span data-lang-en>Work through the geometry from How it works, then use the same two-link solution in a three-link arm. Answer four of the five questions correctly to pass. You can retry.</span><span data-lang-zh>沿用「原理解說」的推導，先找出雙連桿的角度，再把同一組解用在三連桿上。五題答對四題即可通過，可以重試。</span></p>
+        <a class="quiet-link" href="#certificate"><span data-lang-en>View my completion progress</span><span data-lang-zh>查看我的完成進度</span> ↓</a>
+      </header>
+      <noscript><p>Enable JavaScript to score the exam and download your certificate. 請啟用 JavaScript 以評分及下載證書。</p></noscript>
+      <div class="exam-layout">
+        <form id="questions" aria-label="Exam / 小測驗">
+          <div class="exam-givens">
+            <b><span data-lang-en>Use this arm for questions 1–4</span><span data-lang-zh>第 1–4 題共用這支手臂</span></b>
+            <p><span data-lang-en>The base is O = (0, 0), the elbow is E, and each link is 1 unit long. Start with the target T = (1, 0). Angles increase counterclockwise.</span><span data-lang-zh>底座 O = (0, 0)，肘點是 E，兩段連桿各長 1 單位。起始目標 T = (1, 0)。角度以逆時針為正。</span></p>
+          </div>
+          <fieldset class="exam-question">
+            <legend><small>01 · <span data-lang-en>Reachability</span><span data-lang-zh>可達範圍</span></small><span data-lang-en>Slide T to the right from (1, 0) along the x-axis. At which x-coordinate does the arm first reach full extension?</span><span data-lang-zh>從 (1, 0) 開始，把 T 沿 x 軸向右拖。當 x 等於多少時，手臂剛好完全伸直？</span></legend>
+            <label><input required type="radio" name="q1" value="0"><b class="choice-letter">A</b><span>x = 1</span></label>
+            <label><input required type="radio" name="q1" value="1" data-answer><b class="choice-letter">B</b><span>x = 2</span></label>
+            <label><input required type="radio" name="q1" value="2"><b class="choice-letter">C</b><span>x = 3</span></label>
+            <p class="answer-note" hidden><strong></strong> <span data-lang-en>At full extension, O, E and T lie on one line with E between O and T. The distance OT is then L₁ + L₂ = 1 + 1 = 2. Any farther and the links cannot meet.</span><span data-lang-zh>完全伸直時，O、E、T 排成一直線，E 在 O 和 T 之間。此時 OT 的長度是 L₁ + L₂ = 1 + 1 = 2；再遠，兩段連桿便接不起來。</span>
+              <a href="guide.html?example=exam-edge#reachability" target="_blank" rel="noopener"><span data-lang-en>Check the reachability boundary</span><span data-lang-zh>查看可達範圍的邊界</span> ↗</a>
+            </p>
+          </fieldset>
+          <fieldset class="exam-question">
+            <legend><small>02 · <span data-lang-en>Two circles, two elbows</span><span data-lang-zh>兩個圓與兩個肘點</span></small><span data-lang-en>Return T to (1, 0). One possible elbow lies below the line OT. Where is the other elbow that also satisfies both link lengths?</span><span data-lang-zh>把 T 放回 (1, 0)。其中一個可行的肘點在直線 OT 下方。另一個同時符合兩段連桿長度的肘點在哪裏？</span></legend>
+            <label><input required type="radio" name="q2" value="0"><b class="choice-letter">A</b><span><span data-lang-en>At the midpoint of OT</span><span data-lang-zh>在 OT 的中點</span></span></label>
+            <label><input required type="radio" name="q2" value="1"><b class="choice-letter">B</b><span><span data-lang-en>Directly below the first elbow, farther from OT</span><span data-lang-zh>在第一個肘點正下方，離 OT 更遠</span></span></label>
+            <label><input required type="radio" name="q2" value="2" data-answer><b class="choice-letter">C</b><span><span data-lang-en>Above OT, at the mirror image of the first elbow</span><span data-lang-zh>在 OT 上方，與第一個肘點關於 OT 對稱</span></span></label>
+            <p class="answer-note" hidden><strong></strong> <span data-lang-en>Draw a circle of radius 1 about O and another about T. At either intersection, OE = ET = 1. Reflecting the lower intersection across OT preserves both distances and gives the upper elbow.</span><span data-lang-zh>分別以 O 和 T 為圓心畫半徑 1 的圓。兩個交點都滿足 OE = ET = 1。把下方交點沿 OT 鏡射，與 O、T 的距離都一樣，因此上方交點也是可行的肘點。</span>
+              <a href="guide.html?example=exam#two-solutions" target="_blank" rel="noopener"><span data-lang-en>See the two circle intersections</span><span data-lang-zh>查看雙圓的兩個交點</span> ↗</a>
+            </p>
+          </fieldset>
+          <fieldset class="exam-question">
+            <legend><small>03 · <span data-lang-en>The elbow angle θ₂</span><span data-lang-zh>肘角 θ₂</span></small><span data-lang-en>Triangle OET has three sides of length 1, so its interior angle β at E is 60°. What are the two possible signed elbow turns θ₂?</span><span data-lang-zh>三角形 OET 的三邊都長 1，所以 E 點的內角 β 是 60°。機械臂的有向肘角 θ₂ 有哪兩個可能值？</span></legend>
+            <label><input required type="radio" name="q3" value="0" data-answer><b class="choice-letter">A</b><span><span data-lang-en>+120° or −120°</span><span data-lang-zh>+120° 或 −120°</span></span></label>
+            <label><input required type="radio" name="q3" value="1"><b class="choice-letter">B</b><span><span data-lang-en>+60° or −60°</span><span data-lang-zh>+60° 或 −60°</span></span></label>
+            <label><input required type="radio" name="q3" value="2"><b class="choice-letter">C</b><span><span data-lang-en>0° or 180°</span><span data-lang-zh>0° 或 180°</span></span></label>
+            <p class="answer-note" hidden><strong></strong> <span data-lang-en>At E, β starts on the ray back to O. The robot measures θ₂ from the forward extension of OE, the opposite ray. The turn has magnitude 180° − 60° = 120°. The two mirror poses turn in opposite directions.</span><span data-lang-zh>在 E 點，β 的起始射線指回 O；θ₂ 的起始射線則沿 OE 向前延伸。兩條射線方向相反，所以轉角的大小是 180° − 60° = 120°。兩個鏡像姿態的轉向相反，符號也相反。</span>
+              <a href="guide.html?example=exam#elbow" target="_blank" rel="noopener"><span data-lang-en>Compare the interior angle with the joint turn</span><span data-lang-zh>比較三角形內角與關節轉角</span> ↗</a>
+            </p>
+          </fieldset>
+          <fieldset class="exam-question">
+            <legend><small>04 · <span data-lang-en>The shoulder angle θ₁</span><span data-lang-zh>肩角 θ₁</span></small><span data-lang-en>Use the elbow below OT. The target direction is φ = 0°, and the angle between OT and OE is α = 60°. What is θ₁, measured from the positive x-axis?</span><span data-lang-zh>選用 OT 下方的肘點。目標方向 φ = 0°，OT 與 OE 的夾角 α = 60°。從正 x 軸量起，肩角 θ₁ 是多少？</span></legend>
+            <label><input required type="radio" name="q4" value="0"><b class="choice-letter">A</b><span>+60°</span></label>
+            <label><input required type="radio" name="q4" value="1" data-answer><b class="choice-letter">B</b><span>−60°</span></label>
+            <label><input required type="radio" name="q4" value="2"><b class="choice-letter">C</b><span>0°</span></label>
+            <p class="answer-note" hidden><strong></strong> <span data-lang-en>OT points right. To point the first link down towards this elbow, rotate clockwise by 60° from OT. Thus θ₁ = φ − α = −60°. Reflect the elbow above OT and the shoulder angle becomes +60°.</span><span data-lang-zh>OT 向右。要讓第一段連桿指向下方肘點，就要從 OT 順時針轉 60°，得到 θ₁ = φ − α = −60°。把肘點鏡射到 OT 上方，肩角就變成 +60°。</span>
+              <a href="guide.html?example=exam#shoulder" target="_blank" rel="noopener"><span data-lang-en>Follow the rays for φ, α and θ₁</span><span data-lang-zh>沿着射線看 φ、α 與 θ₁</span> ↗</a>
+            </p>
+          </fieldset>
+          <fieldset class="exam-question">
+            <legend><small>05 · <span data-lang-en>From three links back to two</span><span data-lang-zh>把三連桿化為雙連桿</span></small><span data-lang-en>Now add a third link of length 0.75. The new tip is at (1.75, 0), and the last link points right from wrist to tip. Which point must the first two links reach?</span><span data-lang-zh>現在加上長 0.75 的第三段連桿。新末端在 (1.75, 0)，最後一段從手腕朝右伸到末端。前兩段連桿要到達哪一點？</span></legend>
+            <label><input required type="radio" name="q5" value="0"><b class="choice-letter">A</b><span>(2.50, 0)</span></label>
+            <label><input required type="radio" name="q5" value="1"><b class="choice-letter">B</b><span>(1.75, −0.75)</span></label>
+            <label><input required type="radio" name="q5" value="2" data-answer><b class="choice-letter">C</b><span>(1, 0)</span></label>
+            <p class="answer-note" hidden><strong></strong> <span data-lang-en>Step left from the tip by the length of the last link. The wrist is W = (1.75, 0) − (0.75, 0) = (1, 0). This is exactly the two-link target from questions 2–4, so both elbow solutions can be reused.</span><span data-lang-zh>從末端向左退回第三段的長度，得到手腕 W = (1.75, 0) − (0.75, 0) = (1, 0)。這正是第 2–4 題的雙連桿目標，因此剛才求出的兩組姿態都可以沿用。</span>
+              <a href="guide-three.html?example=exam#wrist" target="_blank" rel="noopener"><span data-lang-en>Trace the last link back to the wrist</span><span data-lang-zh>沿第三段連桿找回手腕</span> ↗</a>
+            </p>
+          </fieldset>
+          <button class="primary-link exam-action" type="submit"><span data-lang-en>Check my answers</span><span data-lang-zh>核對答案</span></button>
+          <p id="examScore" role="status"></p>
+          <a id="afterPass" class="quiet-link" href="#certificate" hidden></a>
+        </form>
+        <aside class="exam-card" id="certificate" aria-labelledby="certTitle">
+          <h2 id="certTitle"><span data-lang-en>Completion certificate</span><span data-lang-zh>學習完成證書</span></h2>
+          <p id="certificateIntro"><span data-lang-en>Finish these activities to unlock your personal PDF.</span><span data-lang-zh>完成以下活動，即可下載有你名字的 PDF 證書。</span></p>
+          <progress id="courseBar" max="7" value="0" aria-label="Course progress / 學習進度"></progress>
+          <p id="courseCount" role="status"></p>
+          <ul id="courseList"></ul>
+          <p class="storage-note" id="storageNote"></p>
+          <form id="certificateForm" hidden>
+            <label for="learnerName"><span data-lang-en>Name on certificate</span><span data-lang-zh>證書上的姓名</span></label>
+            <input id="learnerName" type="text" required maxlength="80" autocomplete="name" dir="auto">
+            <button type="submit" class="primary-link exam-action"><span data-lang-en>Download PDF</span><span data-lang-zh>下載 PDF 證書</span> ↓</button>
+            <p id="downloadStatus" role="status"></p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <script src="assets/course-progress.js?v=exam-1"></script>
+  <script src="assets/i18n.js?v=learning-route"></script>
+  <script src="assets/plotter-prints.js?v=exam-1"></script>
+  <script src="assets/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script src="assets/certificate.js?v=exam-1"></script>
+  <script src="assets/exam.js?v=notebook-exam"></script>
+</body>
+</html>

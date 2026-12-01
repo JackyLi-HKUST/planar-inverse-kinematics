@@ -1,9 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
   const K = window.Kinematics;
   const $ = id => document.getElementById('three-' + id);
+  const accentLinks = ArmDrawing.inlays([$('first'),$('second')],.014);
   const c = .75;
   let branch = 0;
   const targetInput = $('target'), angleInput = $('angle');
+  if (new URLSearchParams(location.search).get('example') === 'exam') {
+    targetInput.value = '1.75';
+    angleInput.value = '0';
+  }
   const tr = (en, zh) => document.documentElement.lang.startsWith('zh') ? zh : en;
   const fmt = (value, digits = 2) => (Math.abs(value) < .5 * 10 ** -digits ? 0 : value).toFixed(digits).replace('-', '−');
   const degrees = angle => `${fmt(K.toDegrees(angle), 1)}°`;
@@ -52,11 +57,16 @@ document.addEventListener('DOMContentLoaded', () => {
     $('diagram').dataset.branch = result.count === 1 ? 'straight' : branch === 0 ? 'positive' : 'negative';
     visible('front', !!solution);
     visible('elbow', !!solution);
+    visible('pin', !!solution);
     visible('ghost', !!ghost);
     if (ghost) $('ghost').setAttribute('points', [origin, ghost.elbow, w].map(coord).join(' '));
     if (solution) {
       point('elbow', solution.elbow);
-      $('front').setAttribute('points', [origin, solution.elbow, w].map(coord).join(' '));
+      point('pin',solution.elbow);
+      point('first',solution.elbow,'x2','y2');
+      point('second',solution.elbow,'x1','y1');
+      point('second',w,'x2','y2');
+      accentLinks([origin,solution.elbow,w]);
       const { theta1, theta2 } = solution;
       const difference = psi - theta1 - theta2;
       const theta3 = Math.atan2(Math.sin(difference), Math.cos(difference));

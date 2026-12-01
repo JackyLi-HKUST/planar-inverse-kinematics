@@ -72,24 +72,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const e = worldToScreen(s.elbow); circle(e, 5, '#5475e8', 1.5, '#fff'); label(i === 0 ? 'E₁' : 'E₂', { x: e.x + 9, y: e.y - 8 }, '#5475e8', 'left');
     });
   }
-  function roundedSegment(a, b, width, fill, edge) {
-    ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.strokeStyle = edge; ctx.lineWidth = width + 6; ctx.stroke(); ctx.strokeStyle = fill; ctx.lineWidth = width; ctx.stroke();
-    ctx.globalAlpha = .35; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a.x, a.y - 4); ctx.lineTo(b.x, b.y - 4); ctx.stroke(); ctx.restore();
-  }
-  function drawJoint(point, radius, accent = false) {
-    circle(point, radius + 4, '#202329', 2, '#fff'); circle(point, radius, '#9ba2ad', 2, accent ? '#ff6c4d' : '#d9dde3'); circle(point, radius * .34, '#69707a', 1, '#f8f8f8');
-  }
-  function drawGripper(end, angle) {
-    ctx.save(); ctx.translate(end.x, end.y); ctx.rotate(-angle); ctx.fillStyle = '#2d3137'; ctx.fillRect(-9, -10, 18, 20); ctx.strokeStyle = '#2d3137'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(7, -7); ctx.lineTo(17, -14); ctx.lineTo(23, -14); ctx.moveTo(7, 7); ctx.lineTo(17, 14); ctx.lineTo(23, 14); ctx.stroke(); ctx.restore();
-  }
-  function drawBase(base) {
-    ctx.save(); ctx.fillStyle = '#353941'; ctx.beginPath(); ctx.roundRect(base.x - 33, base.y + 17, 66, 25, 6); ctx.fill(); ctx.fillStyle = '#737b86'; ctx.fillRect(base.x - 22, base.y + 6, 44, 15); ctx.restore();
-  }
   function drawRobot(solution, ghost = false, branch = null) {
     const base = worldToScreen({ x: 0, y: 0 }); const elbow = worldToScreen(solution.elbow); const end = worldToScreen(solution.end);
     ctx.save(); if (ghost) ctx.globalAlpha = .14;
-    drawBase(base); roundedSegment(base, elbow, 25, '#dce1e7', '#363a41'); roundedSegment(elbow, end, 21, '#eef0f3', '#363a41'); drawJoint(base, 16, false); drawJoint(elbow, 13, false); drawGripper(end, solution.theta1 + solution.theta2);
-    if (!ghost && branch !== null) circle(elbow, 6, '#fff', 1.5, branchColors[branch]);
+    const width = Math.min(22,Math.max(8,transform.scale*.38));
+    ArmDrawing.canvas(ctx,base,elbow,end,width);
+    if (!ghost && branch !== null) circle(elbow,width*.2,'#fff',1,branchColors[branch]);
     ctx.restore();
   }
   function drawTarget(target, isIK) {

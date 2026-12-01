@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Program a two-link robot to draw shapes and plan paths through its reachable workspace.">
+  <meta name="description" content="Program a two-link arm to draw a harbour. Explore reachable paths, choose an elbow that clears the pier and leave room to carry a fish.">
   <title>IK Plotter — Planar Inverse Kinematics</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-plotter-beta">
-  <link rel="stylesheet" href="assets/ik-plotter.css?v=1">
+  <link rel="stylesheet" href="assets/styles.css?v=white-diagrams">
+  <link rel="stylesheet" href="assets/ik-plotter.css?v=coastal-print">
 </head>
 <body data-page="ik-plotter">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,10 +18,11 @@
       <p data-i18n="navExplore">EXPLORE</p>
       <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
       <a href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
-      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge</span><span data-lang-zh>目標挑戰</span></b></a>
-      <a class="active" href="ik-plotter.html" aria-current="page"><span aria-hidden="true">↳</span><b><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span> <small class="nav-beta">Beta</small></b></a>
-      <a href="guide.html"><span>03</span><b data-i18n="navGuide">How it works</b></a>
-      <a href="about.html"><span>04</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a class="active" href="ik-plotter.html" aria-current="page"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
     </nav>
     <div class="sidebar-foot"><button class="language-toggle" type="button" data-language-toggle aria-label="Switch language"><span class="selected">EN</span><span>繁中</span></button><p data-i18n="offline">Works fully offline</p></div>
   </aside>
@@ -29,32 +30,59 @@
   <main class="main" id="main">
     <header class="hero">
       <div>
-        <p class="eyebrow"><span data-lang-en>02 · INVERSE KINEMATICS GAME</span><span data-lang-zh>02 · 逆運動學遊戲</span></p>
+        <p class="eyebrow"><span data-lang-en>03 · INVERSE KINEMATICS GAME</span><span data-lang-zh>03 · 逆運動學遊戲</span></p>
         <h1><span data-lang-en>IK Plotter</span><span data-lang-zh>IK 畫圖挑戰</span></h1>
-        <p class="lede" data-lang-en>Give the robot coordinates and watch it draw. It uses inverse kinematics to calculate both joint angles at each point along your path.</p>
-        <p class="lede" data-lang-zh>用座標指揮機械臂畫圖。沿着你指定的路徑，機械臂會在每一點用逆運動學求出兩個關節角度。</p>
+        <p class="lede" data-lang-en>Program the pen to draw a harbour. At the pier, its line passes clear of a post. Will the elbow and both links fit through too? In the final challenge, leave room for the fish you carry back to the basket.</p>
+        <p class="lede" data-lang-zh>用積木控制筆尖，畫出清水灣。到了碼頭，筆尖要畫的線離木柱還有一段距離。手肘和兩段連桿也能通過嗎？最後把筆換成夾爪，運魚回簍時，記得為魚身留位。</p>
       </div>
-      <a class="quiet-link" href="guide.html"><span data-lang-en>See the IK derivation</span><span data-lang-zh>查看逆運動學推導</span> →</a>
+      <a class="quiet-link" href="worked-example.html"><span data-lang-en>Read the illustrated version</span><span data-lang-zh>閱讀靜態圖解</span></a>
     </header>
 
-    <nav class="plotter-levels" aria-label="Drawing challenges / 畫圖關卡">
-      <button type="button" data-game-level="0" aria-pressed="true"><small>01</small><span data-lang-en>Triangle</span><span data-lang-zh>三角形</span></button>
-      <button type="button" data-game-level="1" aria-pressed="false"><small>02</small><span data-lang-en>Square</span><span data-lang-zh>正方形</span></button>
-      <button type="button" data-game-level="2" aria-pressed="false"><small>03</small><span data-lang-en>Find a detour</span><span data-lang-zh>找一條繞路</span></button>
-      <button type="button" data-game-level="3" aria-pressed="false"><small>04</small><span data-lang-en>Two strokes</span><span data-lang-zh>畫兩筆</span></button>
-      <button type="button" data-game-level="4" aria-pressed="false"><small>+</small><span data-lang-en>Free draw</span><span data-lang-zh>自由畫圖</span></button>
+    <div class="press-shelf"><strong><span data-lang-en>Harbour layers</span><span data-lang-zh>海港圖層</span></strong><span id="printCount">0 / 7</span></div>
+    <nav class="plotter-levels" aria-label="Print missions / 版畫任務">
+      <button type="button" data-game-level="0" aria-pressed="true"><small id="mission-1">01</small><span data-lang-en>Triangle</span><span data-lang-zh>三角帆</span></button>
+      <button type="button" id="centre-window" data-game-level="1" aria-pressed="false"><small id="mission-2">02</small><span data-lang-en>Water Sports Center</span><span data-lang-zh>水上活動中心</span></button>
+      <button type="button" data-game-level="2" aria-pressed="false"><small id="mission-3">03</small><span data-lang-en>Ridgeline</span><span data-lang-zh>山徑</span></button>
+      <button type="button" data-game-level="3" aria-pressed="false"><small id="mission-4">04</small><span data-lang-en>Twin gate</span><span data-lang-zh>雙柱門</span></button>
+      <button type="button" id="obstacle" data-game-level="4" aria-pressed="false"><small id="mission-5">05</small><span data-lang-en>Pier deck</span><span data-lang-zh>棧板</span></button>
+      <button type="button" data-game-level="5" aria-pressed="false"><small id="mission-6">06</small><span data-lang-en>Beacon</span><span data-lang-zh>航標燈光</span></button>
+      <button type="button" id="fishing" data-game-level="6" aria-pressed="false"><small id="mission-7">07</small><span data-lang-en>Final Level Challenge · Land the catch</span><span data-lang-zh>最終挑戰 · 收魚入簍</span></button>
+      <button type="button" data-game-level="7" aria-pressed="false"><small>+</small><span data-lang-en>Free draw</span><span data-lang-zh>自由畫圖</span></button>
     </nav>
 
     <div class="playground plotter-layout">
       <section class="stage-card" aria-labelledby="game-board-heading">
         <div class="plotter-stage-bar">
           <h2 id="game-board-heading"><span data-lang-en>Drawing board</span><span data-lang-zh>畫板</span></h2>
-          <div class="plotter-dimensions">L₁ = 2.7 · L₂ = 2.0</div>
+          <div class="plotter-dimensions"><b id="cargoState" hidden></b> <b id="activeElbow"></b> L₁ = 2.7 · L₂ = 2.0</div>
+        </div>
+        <div class="mission-brief">
+        <h2 id="game-level-heading"><span data-lang-en>Trace the triangular sail</span><span data-lang-zh>沿頂點畫出三角帆</span></h2>
+        <p class="plotter-copy" id="gameTask"></p>
+        </div>
+        <div id="sketchTools" class="sketch-tools">
+          <label for="boardTool"><span data-lang-en>Tap the board to add a block</span><span data-lang-zh>點畫板加入積木</span></label>
+          <select id="boardTool"><option value="DRAW">Draw line / 畫直線</option><option value="MOVE">Lift &amp; move / 抬筆移動</option></select>
+          <button type="button" class="lesson-button" id="undoStroke"><span data-lang-en>Undo last block</span><span data-lang-zh>撤回最後一塊</span></button>
         </div>
         <div class="plotter-board">
           <svg id="gameBoard" viewBox="-5.2 -5.2 10.4 10.4" role="img" aria-labelledby="gameBoardTitle">
             <title id="gameBoardTitle">Two-link drawing arm and its reachable workspace</title>
             <defs><pattern id="game-grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 1V0H1"/></pattern></defs>
+            <defs>
+              <g id="gull-flying" class="gull-art"><path d="M-.30-.11Q-.13-.09-.03-.01Q.02-.07.07-.065L.13-.03Q.23-.10.30-.09Q.21-.01.12.025Q.045.12-.05.055Z"/><path d="M.08-.053l.085.03-.084.016" fill="#d28d3b" stroke="none"/></g>
+              <g id="gull-perched" class="gull-art"><path d="M-.04.12v.13m.08-.13.02.13" fill="none" stroke="#93613a"/><path d="M-.23-.055l.12.017Q-.04-.07.042-.13Q.14-.22.17-.09L.15.015Q.08.18-.088.10Z"/><path d="M.15-.11l.102.04-.10.023" fill="#d28d3b" stroke="none"/><path d="m-.14-.014.15.007-.07.06Z" fill="#7190a0" stroke="none"/><circle cx=".12" cy="-.10" r=".014" fill="#213947"/></g>
+            </defs>
+            <g id="baySide" aria-hidden="true">
+              <rect x="-5.2" y="-5.2" width="10.4" height="10.4" fill="#fcf6e9"/>
+              <circle cx="-3.9" cy="-3.8" r=".43" fill="#f1cb98"/>
+              <g id="bayHorizon">
+              <path d="M-5.2 .72q.58-.38 1-.32t.95-.27q.35-.24.78-.10l.81.32q.33.12.66-.05t.68-.03l.69.28q.45.18.96-.13t1.13-.15q.49.11.95-.22t.86-.20L5.2 .48V1.44H-5.2Z" fill="#dfe8da"/>
+              <path d="M-5.2 1.43H5.2V9H-5.2Z" fill="#cde5dd"/>
+              <path d="M-4.8 1.78h.5m1.88.62h.44m-2.6.85h.86m2.4 1.28h.54m1.47-1.34h.6m2.1-1.19h.5m.45 2.06h.62" fill="none" stroke="#a0c8bd" stroke-linecap="round" stroke-width=".031"/>
+              </g>
+              <g id="bayMotif"></g>
+            </g>
             <path d="M4.7 0a4.7 4.7 0 1 0-9.4 0a4.7 4.7 0 1 0 9.4 0z M.7 0a.7 .7 0 1 0-1.4 0a.7 .7 0 1 0 1.4 0z" fill-rule="evenodd" class="plotter-workspace"/>
             <rect x="-5" y="-5" width="10" height="10" fill="url(#game-grid)"/>
             <circle r=".7" class="plotter-hole"/>
@@ -62,55 +90,100 @@
             <text x="5" y="-.16" text-anchor="end">x</text><text x=".12" y="-4.85">y</text>
             <g id="gameTicks"/>
             <path id="gameGuide" class="plotter-guide"/>
+            <path id="gameSketch" class="plotter-sketch"/>
             <path id="gameInk" class="plotter-ink"/>
             <path id="gameBlocked" class="plotter-blocked"/>
+            <polyline id="gameGhost" class="plotter-ghost" hidden/>
+            <g id="gamePosts"></g>
+            <g id="rodFoot" hidden><path d="M-.26 .51h.52l-.10-.48h-.32Z" fill="#e5ede8" stroke="#344d56" stroke-width=".052"/><rect x="-.42" y=".45" width=".84" height=".12" rx=".05" fill="#344d56"/><circle cx="-.22" cy=".31" r=".125" fill="#f5e5c9" stroke="#344d56" stroke-width=".044"/><path d="m-.22 .31-.1.045" stroke="#344d56" stroke-width=".03"/><circle cx="-.32" cy=".355" r=".034" fill="#344d56"/></g>
+            <rect x="-.33" y=".15" width=".66" height=".13" rx=".045" class="arm-shoe"/>
             <line id="gameLink1" class="plotter-link plotter-link-1" x1="0" y1="0"/>
             <line id="gameLink2" class="plotter-link plotter-link-2"/>
             <circle r=".23" class="plotter-joint"/><circle r=".075" class="plotter-joint-core"/>
             <circle id="gameElbow" r=".19" class="plotter-joint"/><circle id="gameElbowCore" r=".065" class="plotter-joint-core"/>
             <circle id="gamePen" class="plotter-pen" r=".11"/>
+            <g id="dockScene" hidden>
+              <g id="dockBasket" class="dock-basket"><path d="M-.42 -.15 Q0 -.27 .42 -.15 L.32 .38H-.32Z"/><path d="M-.35 .04Q0 .14 .35 .04m-.66 .15q.31 .09.62 0M-.20-.11l.06 .45m.32-.45-.05 .45"/></g>
+              <g id="dockFish"><circle r=".28" class="fish-clearance"/><path class="fish-body" d="M-.14 0l-.12-.11v.22Z M-.15 0Q.02-.23 .25 0Q.02 .22-.15 0Z"/><circle cx=".14" cy="-.025" r=".027" fill="#183f40"/></g>
+              <g id="dockJaws"><path class="jaw-top" d="M-.125-.02l.052-.073h.15"/><path class="jaw-bottom" d="M-.125 .02l.052 .073h.15"/></g>
+            </g>
+            <circle id="gameContact" class="plotter-contact" r=".11" hidden/>
             <g id="gameWaypoints" class="plotter-waypoints"/>
           </svg>
         </div>
+        <div class="press-console">
+        <div class="plotter-actions">
+          <button type="button" id="gameRun" class="primary-link"><span data-lang-en>Run press</span><span data-lang-zh>啟動印刷機</span><span aria-hidden="true">▶</span></button>
+          <button type="button" id="gameReset" class="lesson-button"><span data-lang-en>Reset</span><span data-lang-zh>重設</span></button>
+          <button type="button" id="gameNext" class="lesson-button" hidden><span data-lang-en>Next level</span><span data-lang-zh>下一關</span> →</button>
+        </div>
+        <p class="plotter-status" id="gameStatus" role="status"></p>
+        <a id="viewHarbour" href="#harbour" hidden><span data-lang-en>See your new layer →</span><span data-lang-zh>看看剛印好的圖層 →</span></a>
+        </div>
         <div class="plotter-legend">
           <span><i class="plotter-swatch guide-swatch"></i><span data-lang-en>Goal</span><span data-lang-zh>目標</span></span>
-          <span><i class="plotter-swatch ink-swatch"></i><span data-lang-en>Your drawing</span><span data-lang-zh>你的筆跡</span></span>
+          <span><i class="plotter-swatch ink-swatch"></i><span data-lang-en>Recorded path</span><span data-lang-zh>已記錄路線</span></span>
           <span><i class="plotter-swatch hole-swatch"></i><span data-lang-en>Unreachable centre</span><span data-lang-zh>中央不可達區</span></span>
+          <span id="gameObstacleKey" hidden><i class="plotter-swatch obstacle-swatch"></i><span data-lang-en>Obstacle</span><span data-lang-zh>障礙物</span></span>
         </div>
         <dl class="plotter-readouts">
-          <div><dt><span data-lang-en>Pen (x, y)</span><span data-lang-zh>筆尖 (x, y)</span></dt><dd><output id="gamePosition">—</output></dd></div>
+          <div><dt><span data-lang-en>Tool (x, y)</span><span data-lang-zh>末端 (x, y)</span></dt><dd><output id="gamePosition">—</output></dd></div>
           <div><dt>θ₁</dt><dd><output id="gameTheta1">—</output></dd></div>
           <div><dt>θ₂</dt><dd><output id="gameTheta2">—</output></dd></div>
         </dl>
       </section>
 
-      <section class="control-card plotter-controls" aria-labelledby="game-level-heading">
-        <p class="eyebrow" id="gameLevelNumber">01 / 04</p>
-        <h2 id="game-level-heading"><span data-lang-en>Finish the triangle</span><span data-lang-zh>完成三角形</span></h2>
-        <p class="plotter-copy" id="gameTask"></p>
+      <section class="control-card plotter-controls" id="pressSettings" aria-label="Press controls / 印刷機設定">
+        <figure class="harbour-proof" id="harbour" tabindex="-1"><div id="printPicture"></div><figcaption><strong id="printTitle"></strong><span id="printCaption"></span><a id="downloadPrint" hidden download><span data-lang-en>Download artwork ↓</span><span data-lang-zh>下載作品 ↓</span></a></figcaption></figure>
         <ul class="plotter-points" id="gamePoints" aria-label="Waypoint coordinates / 路點座標"></ul>
-        <div class="plotter-commands" id="gameCommands">
-          <p><code>MOVE x y</code> <span data-lang-en>Move with the pen up.</span><span data-lang-zh>抬筆移動。</span></p>
-          <p><code>DRAW x y</code> <span data-lang-en>Draw a straight line to (x, y).</span><span data-lang-zh>畫直線到 (x, y)。</span></p>
+        <div id="comparePose" class="plotter-branch" hidden>
+          <label class="plotter-compare"><input type="checkbox" id="gameCompare"> <span data-lang-en>Compare both elbows at this tip position</span><span data-lang-zh>比較末端在同一點時的兩個肘位</span></label>
         </div>
-        <label class="plotter-editor-label" for="gameProgram"><span data-lang-en>Your program</span><span data-lang-zh>你的程式</span></label>
-        <textarea id="gameProgram" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="gameCommands"></textarea>
-        <div class="plotter-actions">
-          <button type="button" id="gameRun" class="primary-link"><span data-lang-en>Run program</span><span data-lang-zh>執行程式</span><span aria-hidden="true">▶</span></button>
-          <button type="button" id="gameReset" class="lesson-button"><span data-lang-en>Reset</span><span data-lang-zh>重設</span></button>
-          <button type="button" id="gameNext" class="lesson-button" hidden><span data-lang-en>Next level</span><span data-lang-zh>下一關</span> →</button>
+        <div class="plotter-editor" id="pressEditor">
+          <h3><span data-lang-en>Your blocks</span><span data-lang-zh>你的積木</span></h3>
+          <p><span data-lang-en>The first Move block sets the starting point. Add or drag blocks below it, or use ↑ and ↓ to reorder them.</span><span data-lang-zh>第一塊移動積木設定起點。按一下或拖入其他積木，也可用 ↑ 和 ↓ 調整次序。</span></p>
+          <div class="plotter-palette">
+            <button type="button" data-add-block="MOVE"><span data-lang-en>+ Lift &amp; move</span><span data-lang-zh>＋抬筆移動</span></button>
+            <button type="button" data-add-block="DRAW"><span data-lang-en>+ Draw line</span><span data-lang-zh>＋畫直線</span></button>
+            <button id="grabTool" type="button" data-add-block="GRAB" hidden><span data-lang-en>+ GRAB · close</span><span data-lang-zh>＋GRAB 握緊</span></button>
+            <button id="dropTool" type="button" data-add-block="DROP" hidden><span data-lang-en>+ DROP · open</span><span data-lang-zh>＋DROP 放開</span></button>
+            <button id="elbowTool" type="button" data-add-block="ELBOW" hidden><span data-lang-en>+ Elbow</span><span data-lang-zh>＋肘位</span></button>
+          </div>
+          <ol id="gameBlocks" class="plotter-blocks"></ol>
         </div>
-        <p class="plotter-status" id="gameStatus" role="status"></p>
+        <button class="lesson-button" type="button" id="gameRunBlocks"><span data-lang-en>Run these blocks ▶</span><span data-lang-zh>執行這組積木 ▶</span></button>
         <details class="lesson-disclosure plotter-hint" id="gameHint">
           <summary><span data-lang-en>Hint</span><span data-lang-zh>提示</span></summary>
           <p id="gameHintText"></p>
         </details>
-        <noscript><p>Enable JavaScript to run a program. · 啟用 JavaScript 後即可執行程式。</p></noscript>
+        <details id="dockNotes" class="lesson-disclosure plotter-hint" hidden><summary><span data-lang-en>Read the dock chart</span><span data-lang-zh>查看碼頭航圖</span></summary>
+          <p data-lang-en>H is home, F the fish, B the basket. The sloping gangway on the right joins the pier to the campus waterfront. The twin gate makes two piles and the deck joins them into a wall. The rod foot and basket sit on the deck. The blue barrier is a net. Dotted circles show the space to leave around each gull; both links and the fish must stay clear. You can release the fish, reposition the jaws and pick it up again.</p>
+          <p data-lang-zh>H 是起點，F 是魚，B 是魚簍。右邊的斜道把棧板接回科大海濱步道。雙柱門的兩筆成為橋墩，棧板接起兩墩形成牆。釣臂底座和魚簍均在板上。藍線是魚網，鳥身旁的虛線圈是避讓範圍。連桿和夾住的魚都要避開；也可途中放魚，調整夾爪再夾起。</p>
+          <p id="dockSource"></p></details>
+        <details id="pressText" class="lesson-disclosure plotter-text">
+          <summary><span data-lang-en>Edit as text</span><span data-lang-zh>以文字編輯</span></summary>
+          <label class="plotter-editor-label" for="gameProgram"><span data-lang-en>One block per line</span><span data-lang-zh>每行一塊積木</span></label>
+          <textarea id="gameProgram" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </details>
+        <noscript><p><a href="worked-example.html">Read the static example / 閱讀靜態圖解</a></p></noscript>
       </section>
     </div>
+    <section class="plotter-why" aria-labelledby="plotter-why-heading">
+      <h2 id="plotter-why-heading"><span data-lang-en>What makes a route possible?</span><span data-lang-zh>一條路線要怎樣才走得通？</span></h2>
+      <ol>
+        <li><p data-lang-en><strong>Can the pen reach every point?</strong> On the ridgeline, both ends of the stroke are within reach. The straight line between them crosses the central hole, where the two links cannot fold tightly enough. A waypoint takes the pen around it.</p><p data-lang-zh><strong>筆尖沿途每一點都到得了嗎？</strong>山徑的兩端都在可達範圍內，連接它們的直線卻穿過中央圓洞。兩段連桿摺到盡，筆尖仍到不了那裏。加入中途點，就能繞過圓洞。</p></li>
+        <li><p data-lang-en><strong>Where do the links go?</strong> At the pier, keep the A and B coordinates fixed and change only ELBOW. The pen follows the same line. The elbows lie on opposite sides of it, so the first link can hit the post in one pose and clear it in the other.</p><p data-lang-zh><strong>連桿會經過哪裏？</strong>在碼頭關，固定 A 和 B 的座標，只改 ELBOW 積木。筆尖沿同一條直線走，兩個肘位卻在線的兩側。第一段連桿用一個肘位會撞柱，換另一個肘位就能通過。</p></li>
+        <li><p data-lang-en><strong>Can the whole arm move through continuously?</strong> At the beacon, the two poses meet when the arm straightens. That is where you can change elbows without a jump. When carrying the fish, check the width of the load as well. A gap that fits the empty gripper can be too narrow for the catch.</p><p data-lang-zh><strong>整支手臂能一路走過去嗎？</strong>畫航標燈光時，手臂伸直的一刻，兩種姿態剛好重合，可以順勢換肘。收魚時還要計入魚身的寬度：空夾爪能穿過的空隙，夾住魚後可能太窄。</p></li>
+      </ol>
+      <p><a href="guide.html#two-solutions"><span data-lang-en>Where do the two elbows come from?</span><span data-lang-zh>兩個肘位是怎樣得出來的？</span></a> · <a href="worked-example.html"><span data-lang-en>Compare the clearance at the post</span><span data-lang-zh>比較兩個肘位離木柱有多遠</span></a></p>
+    </section>
   </main>
+  <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=learning-route"></script>
   <script src="assets/kinematics.js?v=learning-route"></script>
-  <script src="assets/ik-plotter.js?v=1"></script>
+  <script src="assets/plotter-prints.js?v=exam-1"></script>
+  <script src="assets/plotter-dock.js?v=pier-scenes"></script>
+  <script src="assets/arm-drawing.js?v=bay-arm"></script>
+  <script src="assets/ik-plotter.js?v=exam-1"></script>
 </body>
 </html>

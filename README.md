@@ -1,6 +1,6 @@
 # Geometric Inverse Kinematics for a Planar Two-Link Manipulator
 
-A bilingual (English / Traditional Chinese), build-free educational website for an HKUST [MATH3900](https://researchportal.hkust.edu.hk/en/courses/2026-27-fall-math3900-communicating-mathematics-to-the-public/) project on planar robot-arm inverse kinematics. The guide builds from reaching a point with two links to reaching it in a specified direction with three.
+A bilingual (English / Traditional Chinese), build-free educational website for an HKUST [MATH3900](https://researchportal.hkust.edu.hk/en/courses/2026-27-fall-math3900-communicating-mathematics-to-the-public/) project on planar robot-arm inverse kinematics. Two intersecting circles reveal the possible elbow positions. In IK Plotter, players use those solutions to draw a reachable pen path and keep both links clear of obstacles. An optional three-link guide adds control of the tip direction.
 
 Live site: <https://jackyli-hkust.github.io/planar-inverse-kinematics/>
 

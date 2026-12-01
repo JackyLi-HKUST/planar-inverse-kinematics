@@ -1,0 +1,33 @@
+.exam-page { max-width: var(--lesson-width); margin: 0 auto; }
+.exam-hero { max-width: 720px; margin-bottom: 32px; }
+.exam-hero .quiet-link { display: inline-block; margin-top: 12px; }
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); align-items: start; gap: clamp(18px, 3.4vw, 48px); }
+.exam-question { min-width: 0; margin: 0 0 24px; padding: 0 0 24px; border: 0; border-bottom: 1px solid var(--line); }
+.exam-question legend { width: 100%; margin: 0 0 12px; padding: 0; font-weight: 650; line-height: 1.5; }
+.exam-question legend small { display: block; margin: 4px 0 8px; font: 650 .72rem system-ui, sans-serif; color: #47676b; }
+.exam-question label { display: flex; align-items: baseline; gap: 9px; margin-top: 5px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; font-size: .94rem; cursor: pointer; }
+.exam-question label:has(input:checked) { border-color: #638985; background: #f0f6f3; }
+.exam-question input { flex: none; margin: 0; accent-color: #21675e; }
+.choice-letter { color: #47676b; font-size: .78rem; }
+.exam-givens { margin: 0 0 24px; padding: 14px 18px; border-left: 3px solid #638985; background: #f5f8f7; }
+.exam-givens p { margin: 5px 0 0; line-height: 1.55; }
+.exam-card { border: 1px solid #cddbd6; padding: clamp(16px, 2vw, 25px); border-radius: 12px; background: #f7faf8; scroll-margin-top: 72px; }
+.exam-card h2 { margin: 0; font-size: 1.35rem; }
+.exam-card p, .answer-note, #examScore { line-height: 1.5; font-size: .9rem; }
+.exam-card progress { width: 100%; height: 7px; accent-color: #32766a; display: block; }
+#courseCount { margin: 6px 0 12px; color: #47676b; font-variant-numeric: tabular-nums; }
+#courseList { margin: 0; padding: 0; list-style: none; }
+#courseList li { display: flex; gap: 8px; align-items: baseline; padding: 7px 0; font-size: .87rem; }
+#courseList li > span { width: 1.1em; flex: none; text-align: center; color: #35766a; }
+#courseList a { color: #254a50; text-underline-offset: 3px; }
+.exam-card .storage-note { font-size: .78rem; color: #556568; }
+#certificateForm { margin-top: 18px; border-top: 1px solid #cddbd6; padding-top: 16px; }
+#certificateForm label { font-size: .9rem; font-weight: 650; }
+#learnerName { display: block; margin: 6px 0; padding: 10px; width: 100%; border: 1px solid #879e98; border-radius: 6px; background: white; }
+.exam-action { min-height: 44px; gap: .7em; margin: 0; border: none; cursor: pointer; font-size: .9rem; }
+#certificateForm .exam-action { width: 100%; margin-top: 6px; justify-content: center; }
+.answer-note { margin: 8px 0 0; padding: 10px 12px; background: #f0f6f3; }
+.answer-note[data-correct="false"] { background: #fcf1e7; }
+.answer-note a { display: block; width: fit-content; margin-top: 6px; color: #254a50; text-underline-offset: 3px; }
+#questions, .exam-question { scroll-margin-top: 70px; }
+@media (max-width: 940px) { .exam-layout { grid-template-columns: 1fr; } }
