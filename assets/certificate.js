@@ -2,8 +2,8 @@
 window.createCourseCertificate = async function (name, completedAt) {
   const {PDFDocument, StandardFonts, rgb} = window.PDFLib;
   const doc = await PDFDocument.create();
-  doc.setTitle('Planar Inverse Kinematics | Certificate of Completion');
-  doc.setAuthor('Jacky Li');
+  doc.setTitle('The Geometry of Reaching | Certificate of Completion');
+  doc.setAuthor('Li Chun Kit');
   doc.setSubject('Math 3900 Project Website');
   const page = doc.addPage([841.89, 595.28]); // A4 landscape, in PDF points.
   const height = page.getHeight();
@@ -86,14 +86,14 @@ window.createCourseCertificate = async function (name, completedAt) {
   }
   line(55,337,788,337,pale);
   text('for completing the learning activities, both games and the exam in',56,373,14,sans,grey);
-  text('Planar Inverse Kinematics',54,410,31,serif);
-  await unicode('已完成「平面逆運動學」的學習活動、兩個遊戲及測驗。',56,438,13);
+  text('The Geometry of Reaching',54,410,31,serif);
+  await unicode('已完成「伸手可及的幾何」的學習活動、兩個遊戲及測驗。',56,438,13);
   line(54,477,788,477,pale);
   text('Date completed',56,505,11,sans,grey);
   await unicode('完成日期',143,505,10);
   text(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(completedAt),56,536,17);
   text('Project author',558,505,11,sans,grey);
   await unicode('專題作者',638,505,10);
-  text('Jacky Li',557,536,23,serif);
+  text('Li Chun Kit',557,536,23,serif);
   return new Blob([await doc.save()], {type:'application/pdf'});
 };

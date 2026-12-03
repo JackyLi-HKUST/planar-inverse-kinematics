@@ -1,47 +1,83 @@
 From a target to a safe path
-Jacky Li | HKUST MATH3900
-English synthetic narration. Illustrations and gameplay captured from the project website.
+Li Chun Kit | HKUST MATH3900
+English synthetic narration. All lesson and game images are from the project website.
 
-0:00  The question
-Can a robot touch the same point with its elbow somewhere else?
-This bilingual project lets secondary-school students test that question.
+0:00  INTRODUCTION | The Geometry of Reaching
+Two hinged rulers, one dot.
+This bilingual introduction asks secondary-school readers which joint angles reach the dot.
 
-0:09  Keep the target fixed
-In the Playground, switch elbows and watch the tip stay put.
-In Target Challenge, you choose the angles yourself.
+0:07  PLAYGROUND | What stays fixed?
+In the Playground, fix the red target.
+Predict what switching elbows will change.
 
-0:18  Why are there two elbows?
+0:12  PLAYGROUND | What stays fixed?
+The angles change.
+The tip stays put.
+One point has two solutions.
+
+0:17  TARGET CHALLENGE | Which joint moves what?
+Target Challenge works forwards.
+Move only the shoulder.
+
+0:21  TARGET CHALLENGE | Which joint moves what?
+The entire arm rotates.
+
+0:22  TARGET CHALLENGE | Which joint moves what?
+Bend the elbow instead.
+Only link two swings.
+Combine both moves to hit the target.
+
+0:28  How it works | Two circles and joint angles
 The elbow must be one link length from the base, so it lies on a circle.
 It must also be one link length from the target.
 Where the circles cross, both distances are right. Each intersection is a possible elbow.
-
-0:31  Which angle did we measure?
 With unit links and a target one unit to the right, the triangle is equilateral. Its inside angle is sixty degrees.
 The joint turns from the forward extension of link one. Its bend is therefore plus or minus one hundred and twenty degrees.
-
-0:47  Pair the angles
 For the lower elbow, the shoulder turns clockwise by sixty degrees. Reflect the triangle and both signs reverse.
-With three links, step back from the tip to the wrist and solve the same two-link problem.
 
-1:00  Can we land the catch?
-The original guide ended with a worked example. The Plotter gives readers a new problem to solve for themselves.
+1:03  HOW IT WORKS / TWO LINKS | Check the angles by substitution
+Check the answer.
+Each link contributes one half horizontally.
+Their vertical components cancel.
+
+1:09  HOW IT WORKS / THREE LINKS | What if the tip must point right?
+For three links, step back from the tip.
+Pointing right leaves the wrist at one, zero.
+
+1:14  HOW IT WORKS / THREE LINKS | Same tip, new direction
+Reverse direction.
+The wrist now lies two and a half units away, beyond the two-link reach.
+
+1:20  ILLUSTRATED EXAMPLE | Which link would hit the post?
+In the illustrated example, predict which elbow clears the post.
+The upper link hits it.
+
+1:26  IK PLOTTER | Give the elbow choice a consequence
+A high-school reader finished the guide in fifteen minutes.
+I added the Plotter to let readers apply the geometry themselves.
+
+1:33  IK Plotter | Land the catch
 In the final Plotter mission, grip the fish and deliver it to the basket.
-
-1:12  Why did this shortcut fail?
 Try a waypoint at zero, point seven five. Both endpoints are reachable.
 But the straight line comes within point six four of the base. The folded arm needs at least point seven zero.
-
-1:24  Where can we change elbows?
 Take the fish to the outer rim instead. At four point seven units, the links straighten.
 The two elbow poses meet here, so the arm can leave on the other branch.
-
-1:34  Will a straight line work now?
 Try going straight to the basket. The fish grazes the gull’s keep-clear zone.
 The gripper needs room for what it carries.
-
-1:42  One more waypoint
 Add a waypoint at one, two. The fish clears the gull. Lower it to the basket and release.
 
-1:48  What can the learner predict?
-The short exam returns to the notebook diagrams.
-The lesson is to check the target, the route between points, and the space the whole moving arm needs.
+2:11  EXAM | When do the two elbows meet?
+The exam asks where the elbows merge.
+With unit links, predict x equals two.
+Then check the diagram.
+
+2:18  ABOUT & CREDITS | How can you check the model?
+About and credits links the geometry to Lynch and Park, and collision checking to Hauser.
+Sampling can miss narrow contacts.
+
+2:25  TRANSFER QUESTION | Which elbow clears the reflected post?
+Move the post below the line.
+Which elbow clears it now?
+The upper elbow works.
+The first link now hits the post in the lower pose.
+Both poses still reach the same target.

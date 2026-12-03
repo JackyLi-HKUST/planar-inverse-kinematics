@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="About, technology, references, and acknowledgements for Planar Inverse Kinematics.">
-  <title>About &amp; Credits — Planar Inverse Kinematics</title>
+  <title>About &amp; Credits — The Geometry of Reaching</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css?v=plotter-study">
 </head>
@@ -12,9 +12,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="index.html" aria-label="Planar Inverse Kinematics home">
+    <a class="brand" href="index.html" aria-label="The Geometry of Reaching home">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span><strong data-i18n="brand">Planar Inverse Kinematics</strong><small>MATH3900 · GEOMETRY OF IK</small></span>
+      <span><strong data-i18n="brand">The Geometry of Reaching</strong><small>MATH3900 · PLANAR IK</small></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
       <p data-i18n="navExplore">EXPLORE</p>
@@ -42,7 +42,7 @@
       <p class="lede" data-lang-en>This bilingual project is for secondary-school students who know coordinates and Pythagoras. Two intersecting circles explain why the pen can reach one point with either elbow. In IK Plotter, students put that second solution to use. They keep a line on the page and change which side of a pier post the arm passes.</p>
       <p class="lede" data-lang-zh>這個雙語專題為學過座標和勾股定理的中學生而設。兩個圓的交點解釋了為何兩種肘位都能讓筆尖到達同一點。到了畫圖挑戰，第二組解就派上用場了。學生保留原來要畫的直線，改變手臂經過碼頭木柱的哪一側。</p>
       <div class="project-signature">
-        <div><span data-lang-en>CREATED BY</span><span data-lang-zh>製作者</span><a href="https://jackyli-hkust.github.io/" target="_blank" rel="noreferrer">Jacky Li ↗</a></div>
+        <div><span data-lang-en>CREATED BY</span><span data-lang-zh>製作者</span><a href="https://jackyli-hkust.github.io/" target="_blank" rel="noreferrer">Li Chun Kit ↗</a></div>
         <div><span data-lang-en>COURSE</span><span data-lang-zh>課程</span><strong>MATH3900 · Communicating Mathematics to the Public</strong></div>
         <div><span data-lang-en>COURSE INSTRUCTOR</span><span data-lang-zh>課程導師</span><a href="https://www.math.hkust.edu.hk/people/faculty/profile/masyleung/" target="_blank" rel="noreferrer"><span data-lang-en>Prof. Shing-Yu Leung ↗</span><span data-lang-zh>梁承裕教授 ↗</span></a></div>
       </div>
@@ -52,13 +52,12 @@
       <div class="about-section-heading">
         <p class="eyebrow"><span data-lang-en>PROJECT FILM</span><span data-lang-zh>專題示範片</span></p>
         <h2 id="showcase-title"><span data-lang-en>From a target to a safe path</span><span data-lang-zh>從一個目標到一條可行路徑</span></h2>
-        <p><span data-lang-en>Follow the two-circle construction, then watch two failed fishing routes and the change that lands the catch. English synthetic narration and on-screen captions.</span><span data-lang-zh>先看雙圓如何決定肘點，再看收魚終關兩次失敗的路徑，以及最後送魚入簍的修正。附英語合成配音及畫面字幕。</span></p>
+        <p><span data-lang-en>Explore what each activity teaches, from finding two elbows to planning a route for the whole arm. English synthetic narration and on-screen captions.</span><span data-lang-zh>逐頁看每個活動能學到甚麼，從找出兩個肘位，到為整支機械臂規劃路徑。附英語合成配音及畫面字幕。</span></p>
       </div>
       <video controls playsinline preload="none" poster="media/Li-Showcase-Poster.jpg" width="1280" height="720" style="width:100%;max-width:840px;height:auto" title="MATH3900 project demonstration / 專題示範">
         <source src="media/Li-Showcase.mp4" type="video/mp4">
+        <track kind="captions" src="media/Li-Showcase.en.vtt" srclang="en" label="English">
       </video>
-      <p class="lesson-jumps"><a href="media/Li-Showcase-Transcript.txt"><span data-lang-en>Timed English transcript</span><span data-lang-zh>英文逐字稿及時間碼</span></a><a href="media/Li-Showcase.en.vtt">WebVTT</a><a href="media/Li-Showcase.mp4" download><span data-lang-en>Download film</span><span data-lang-zh>下載影片</span></a></p>
-      <p><small><span data-lang-en>Website footage by the project. Narration uses the </span><span data-lang-zh>影片使用本專題畫面。合成旁白使用 </span><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium">Piper LJSpeech medium</a><span data-lang-en> voice.</span><span data-lang-zh> 語音模型。</span></small></p>
     </section>
 
     <section class="about-section" id="technology">
@@ -85,10 +84,6 @@
       </div>
       <div class="reference-list">
         <a href="assets/vendor/pdf-lib/LICENSE.md"><span>PDF</span><div><strong>pdf-lib 1.17.1</strong><p data-lang-en>The website creates the certificate in your browser using pdf-lib (MIT licence).</p><p data-lang-zh>網站使用 pdf-lib 在瀏覽器內產生證書（MIT 授權）。</p></div><i>↗</i></a>
-        <a href="https://publish.ust.hk/univ/maps/campus_map_color.pdf"><span>WATERFRONT</span><div><strong>HKUST · Water Sports Center</strong><p data-lang-en>The campus map gives the building’s name. The grey walls, yellow sunshades and slipway in the game illustration follow the reference photographs supplied by the project author.</p><p data-lang-zh>建築名稱依科大校園地圖。遊戲插畫中的灰牆、黃色遮陽板及下水斜道，參考了專題作者提供的照片。</p></div><i>↗</i></a>
-        <a href="https://ssc.hkust.edu.hk/projects/empowering-our-community-for-positive-change/sustainable-smart-campus-pier"><span>SEAFRONT</span><div><strong>HKUST · University Pier</strong><p data-lang-en>Setting for the illustrated pier. The offshore beacon was drawn from the project author’s reference photograph.</p><p data-lang-zh>海濱碼頭的場景參考。海上航標依專題作者提供的參考照片繪製。</p></div><i>↗</i></a>
-        <a href="https://hkust.edu.hk/campus-highlights"><span>CAMPUS ART</span><div><strong>HKUST · Red Bird Sundial</strong><p data-lang-en>Landmark reference for the original Clear Water Bay game illustration.</p><p data-lang-zh>清水灣遊戲原創插畫的紅鳥日晷造型參考。</p></div><i>↗</i></a>
-        <a href="https://cdo.hkust.edu.hk/projects/shaw-auditorium"><span>ARCHITECTURE</span><div><strong>HKUST · Shaw Auditorium</strong><p data-lang-en>The building’s three elliptical tiers inspired the campus silhouette.</p><p data-lang-zh>插畫中的校園建築輪廓參考邵氏禮堂三層橢圓形結構。</p></div><i>↗</i></a>
         <a href="https://github.com/JackyLi-HKUST/planar-inverse-kinematics" target="_blank" rel="noreferrer"><span>SOURCE</span><div><strong>Project source on GitHub</strong><p data-lang-en>Download, inspect or adapt the complete static website and its mathematical tests.</p><p data-lang-zh>下載、查閱或修改完整靜態網站及其數學測試。</p></div><i>↗</i></a>
         <a href="https://github.com/just-the-docs/just-the-docs" target="_blank" rel="noreferrer"><span>LAYOUT</span><div><strong>Just the Docs</strong><p data-lang-en>Inspiration for the persistent sidebar and content-first documentation structure; no source code was copied.</p><p data-lang-zh>左側固定導覽與內容優先文件架構的靈感來源；未複製其原始碼。</p></div><i>↗</i></a>
         <a href="http://robotkinematics.study/" target="_blank" rel="noreferrer"><span>INTERACTION</span><div><strong>Robot Kinematics Simulator</strong><p data-lang-en>Visual and interaction reference for presenting robot kinematics; this project uses an independent implementation.</p><p data-lang-zh>機械臂運動學視覺與互動呈現的參考；本專題採用獨立實作。</p></div><i>↗</i></a>
@@ -115,15 +110,15 @@
         <h2><span data-lang-en>Credit where it belongs.</span><span data-lang-zh>清楚列明每一份貢獻。</span></h2>
       </div>
       <div class="ack-grid">
-        <article><h3><span data-lang-en>Authorship</span><span data-lang-zh>作者責任</span></h3><p data-lang-en>Concept, mathematical direction, content decisions and final review by Jacky Li. The author remains responsible for the mathematical accuracy and submitted work.</p><p data-lang-zh>專題概念、數學方向、內容取捨與最終審閱由 Jacky Li 負責；作者對數學準確性及提交作品承擔最終責任。</p></article>
+        <article><h3><span data-lang-en>Authorship</span><span data-lang-zh>作者責任</span></h3><p data-lang-en>Concept, mathematical direction, content decisions and final review by Li Chun Kit. The author remains responsible for the mathematical accuracy and submitted work.</p><p data-lang-zh>專題概念、數學方向、內容取捨與最終審閱由 Li Chun Kit 負責；作者對數學準確性及提交作品承擔最終責任。</p></article>
         <article><h3><span data-lang-en>Development assistance</span><span data-lang-zh>開發協助</span></h3><p data-lang-en>OpenAI Codex assisted with the block editor, collision simulation, bilingual copy and automated checks. The worked example lists the assumptions and gives coordinates for checking the result.</p><p data-lang-zh>OpenAI Codex 協助實作積木編輯器與碰撞模擬，亦協助雙語文字和自動測試。圖解列明模型假設及可用來覆核結果的座標。</p></article>
-        <article><h3><span data-lang-en>Media credits</span><span data-lang-zh>媒體來源</span></h3><p><span data-lang-en>The opening <a href="introduction.html">I K animation</a> was created for this project. Each frame uses the same two-link equations as the Playground.</span><span data-lang-zh>導論的 <a href="introduction.html">I K 動畫</a>為本專題製作，每一幀都使用互動實驗室的雙連桿方程。</span></p><p><a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ robot demonstration</span><span data-lang-zh>MEReQ 機械臂示範</span></a> · Yuxin Chen, Chen Tang et al., CoRL 2025. <a href="https://www.youtube.com/watch?v=Cog_cH90_80&amp;t=81s"><span data-lang-en>Official video and preview image</span><span data-lang-zh>官方影片及預覽圖</span></a> · <a href="https://thomaschen98.github.io/images/mereq.gif"><span data-lang-en>Original animation</span><span data-lang-zh>原始動圖</span></a>.</p><p><a href="https://commons.wikimedia.org/wiki/File:Robot_Arm_(NIH_BioArt_457).png" target="_blank" rel="noreferrer">NIAID / Ryan Kissinger</a> · <span data-lang-en>Robot arm illustration, U.S. public domain.</span><span data-lang-zh>機械臂插圖，美國公有領域。</span></p></article>
+        <article><h3><span data-lang-en>Media credits</span><span data-lang-zh>媒體來源</span></h3><p><span data-lang-en>The opening <a href="introduction.html">I K animation</a> was created for this project. Each frame uses the same two-link equations as the Playground.</span><span data-lang-zh>導論的 <a href="introduction.html">I K 動畫</a>為本專題製作，每一幀都使用互動實驗室的雙連桿方程。</span></p><p><a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ robot demonstration</span><span data-lang-zh>MEReQ 機械臂示範</span></a> · Yuxin Chen, Chen Tang et al., CoRL 2025. <a href="https://www.youtube.com/watch?v=Cog_cH90_80&amp;t=81s"><span data-lang-en>Official video and preview image</span><span data-lang-zh>官方影片及預覽圖</span></a> · <a href="https://thomaschen98.github.io/images/mereq.gif"><span data-lang-en>Original animation</span><span data-lang-zh>原始動圖</span></a>.</p><p><a href="https://commons.wikimedia.org/wiki/File:Robot_Arm_(NIH_BioArt_457).png" target="_blank" rel="noreferrer">NIAID / Ryan Kissinger</a> · <span data-lang-en>Robot arm illustration, U.S. public domain.</span><span data-lang-zh>機械臂插圖，美國公有領域。</span></p><p><span data-lang-en>Website footage by the project. Narration uses the </span><span data-lang-zh>影片使用本專題畫面。合成旁白使用 </span><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium">Piper LJSpeech medium</a><span data-lang-en> voice.</span><span data-lang-zh> 語音模型。</span></p></article>
       </div>
     </section>
 
     <footer class="about-footer"><a href="guide-three.html">← <span data-lang-en>Three-link guide</span><span data-lang-zh>三連桿教學</span></a><a href="index.html"><span data-lang-en>Open the playground</span><span data-lang-zh>開啟互動實驗室</span> →</a></footer>
   </main>
 
-  <script src="assets/i18n.js?v=learning-route"></script>
+  <script src="assets/i18n.js?v=project-title"></script>
 </body>
 </html>

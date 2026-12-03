@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Why forward and inverse kinematics matter in robotics, introduced through an approachable 2-DOF planar robot arm.">
-  <title>Introduction — Planar Inverse Kinematics</title>
+  <meta name="author" content="Li Chun Kit">
+  <title>Introduction — The Geometry of Reaching</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=ik-title">
+  <link rel="stylesheet" href="assets/styles.css?v=compact-intro">
 </head>
 <body data-page="introduction">
   <a class="skip-link" href="#main">Skip to content</a>
   <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="index.html" aria-label="Planar Inverse Kinematics home">
+    <a class="brand" href="index.html" aria-label="The Geometry of Reaching home">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span><strong data-i18n="brand">Planar Inverse Kinematics</strong><small>MATH3900 · GEOMETRY OF IK</small></span>
+      <span><strong data-i18n="brand">The Geometry of Reaching</strong><small>MATH3900 · PLANAR IK</small></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
       <p data-i18n="navExplore">EXPLORE</p>
@@ -40,30 +41,24 @@
 
   <main id="main" class="main intro-main">
     <header class="intro-hero">
-      <div class="intro-hero-copy">
-        <p class="eyebrow"><span data-lang-en>00 · INTRODUCTION</span><span data-lang-zh>00 · 導論</span></p>
-        <h1><span data-lang-en>Which angles reach this point?</span><span data-lang-zh>要碰到這一點，關節該轉多少？</span></h1>
-        <p class="lede" data-lang-en>To write an I, the pen has to follow a straight line while both joints turn. Pick a point on that line. Could the elbow sit somewhere else and still put the pen at exactly the same spot?</p>
-        <p class="lede" data-lang-zh>寫 I 的直畫時，筆尖走的是直線，兩個關節卻一直在轉。選定線上的一點：如果把肘部移到另一側，筆尖還能碰到同一點嗎？</p>
-        <div class="intro-actions">
-          <a class="primary-link" href="index.html"><span data-lang-en>Open the playground</span><span data-lang-zh>開啟互動實驗室</span><span aria-hidden="true">→</span></a>
-          <a class="quiet-link" href="guide.html"><span data-lang-en>Read the derivation</span><span data-lang-zh>閱讀數學推導</span><span aria-hidden="true">→</span></a>
+      <div class="project-heading">
+        <h1><span data-lang-en>The Geometry of Reaching</span><span data-lang-zh>伸手可及的幾何</span></h1>
+        <p class="project-author"><a href="https://jackyli-hkust.github.io/">Li Chun Kit</a></p>
+        <p class="project-course"><span data-lang-en>HKUST MATH3900 · Communicating Mathematics to the Public</span><span data-lang-zh>香港科技大學 MATH3900 · 向公眾傳播數學</span></p>
+        <div class="project-links">
+          <a class="project-pdf" href="paper/the-geometry-of-reaching.pdf" type="application/pdf"><span data-lang-en>Project dossier</span><span data-lang-zh>專題報告</span></a>
+          <a href="guide.html"><span data-lang-en>How it works</span><span data-lang-zh>原理解說</span></a>
+          <a href="index.html"><span data-lang-en>Playground</span><span data-lang-zh>互動實驗室</span></a>
         </div>
       </div>
       <figure class="intro-title-film" aria-describedby="title-film-description">
-        <video id="ik-title-film" muted playsinline preload="none" poster="assets/ik-title-poster.png" width="1280" height="700" aria-labelledby="title-film-description">
+        <video id="ik-title-film" controls muted playsinline preload="none" poster="assets/ik-title-poster.png" width="1280" height="700" aria-labelledby="title-film-description">
           <source src="assets/ik-title.mp4" type="video/mp4">
           <img src="assets/ik-title-poster.png" alt="I K" width="1280" height="700">
         </video>
-        <figcaption>
-          <div class="title-angles"><span><i>θ₂</i> <span data-lang-en>pen elbow</span><span data-lang-zh>筆臂肘角</span></span><span><i>γ</i> <span data-lang-en>jaw opening</span><span data-lang-zh>夾爪開合角</span></span></div>
-          <div class="title-film-controls">
-            <button id="title-play" type="button" aria-controls="ik-title-film" hidden><span data-lang-en>Play</span><span data-lang-zh>播放</span></button>
-            <a id="title-file" href="assets/ik-title.mp4" target="_blank" rel="noopener"><span data-lang-en>Open MP4</span><span data-lang-zh>開啟 MP4</span></a>
-          </div>
-        </figcaption>
         <p class="sr-title-description" id="title-film-description"><span data-lang-en>A pen arm writes I and K. A second arm closes its jaws on the red pin, moves K alongside I, then releases it. The readings show the pen arm’s signed elbow angle and the angle between the two jaws.</span><span data-lang-zh>一支機械臂寫出 I 和 K。另一支機械臂夾住紅色圓銷，把 K 移到 I 旁邊對齊，再鬆開。讀數分別顯示筆臂的有向肘角和兩爪之間的夾角。</span></p>
       </figure>
+      <p class="project-question"><span data-lang-en>Pick a point on the pen stroke. Can two different pairs of joint angles put the pen in exactly the same place?</span><span data-lang-zh>在筆畫上選一點。兩組不同的關節角度，可以讓筆尖碰到同一個點嗎？</span></p>
     </header>
 
     <section class="intro-section why-section" id="why">
@@ -174,7 +169,7 @@
   </main>
 
   <script src="assets/course-progress.js?v=exam-1"></script>
-  <script src="assets/i18n.js?v=learning-route"></script>
-  <script src="assets/introduction.js?v=release-film"></script>
+  <script src="assets/i18n.js?v=project-title"></script>
+  <script src="assets/introduction.js?v=film-controls"></script>
 </body>
 </html>

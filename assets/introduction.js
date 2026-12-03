@@ -1,32 +1,10 @@
 (() => {
   const film = document.getElementById('ik-title-film');
-  const button = document.getElementById('title-play');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    const file = document.getElementById('title-file');
-    file.download = 'IK-in-motion.mp4';
-    file.querySelector('[data-lang-en]').textContent = 'Download MP4';
-    file.querySelector('[data-lang-zh]').textContent = '下載 MP4';
-  }
-  function showControl() {
-    const labels = film.ended ? ['Replay','重播'] : film.paused ? ['Play','播放'] : ['Pause','暫停'];
-    button.querySelector('[data-lang-en]').textContent = labels[0];
-    button.querySelector('[data-lang-zh]').textContent = labels[1];
-  }
-  if (film.canPlayType('video/mp4')) {
-    button.hidden = false;
-    for (const event of ['play','pause','ended']) film.addEventListener(event, showControl);
-    function play() { film.play().catch(showControl); }
-    button.addEventListener('click', () => {
-      if (film.ended) film.currentTime = 0;
-      if (film.paused) play(); else film.pause();
-    });
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) film.pause();
-    });
-    film.addEventListener('error', () => { button.hidden = true; });
-    if (!reducedMotion.matches) play();
-  }
+  if (!reducedMotion.matches) film.play().catch(() => {});
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) film.pause();
+  });
 
   const preview = document.getElementById('mereq-preview');
   const iframe = document.getElementById('mereq-player');

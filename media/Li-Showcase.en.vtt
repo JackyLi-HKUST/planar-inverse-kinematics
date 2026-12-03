@@ -1,89 +1,193 @@
 WEBVTT
 
 1
-00:00:00.170 --> 00:00:04.660
-Can a robot touch the same point with its elbow somewhere else?
+00:00:00.046 --> 00:00:02.380
+Two hinged rulers, one dot.
 
 2
-00:00:04.760 --> 00:00:09.760
-This bilingual project lets secondary-school students test that question.
+00:00:02.454 --> 00:00:07.704
+This bilingual introduction asks secondary-school readers which joint angles reach the dot.
 
 3
-00:00:09.970 --> 00:00:14.210
-In the Playground, switch elbows and watch the tip stay put.
+00:00:07.778 --> 00:00:10.019
+In the Playground, fix the red target.
 
 4
-00:00:14.310 --> 00:00:17.960
-In Target Challenge, you choose the angles yourself.
+00:00:10.093 --> 00:00:12.611
+Predict what switching elbows will change.
 
 5
-00:00:18.170 --> 00:00:22.760
-The elbow must be one link length from the base, so it lies on a circle.
+00:00:12.685 --> 00:00:14.185
+The angles change.
 
 6
-00:00:22.860 --> 00:00:25.660
-It must also be one link length from the target.
+00:00:14.259 --> 00:00:15.620
+The tip stays put.
 
 7
-00:00:25.760 --> 00:00:31.910
-Where the circles cross, both distances are right. Each intersection is a possible elbow.
+00:00:15.694 --> 00:00:17.657
+One point has two solutions.
 
 8
-00:00:32.120 --> 00:00:39.860
-With unit links and a target one unit to the right, the triangle is equilateral. Its inside angle is sixty degrees.
+00:00:17.731 --> 00:00:19.694
+Target Challenge works forwards.
 
 9
-00:00:39.960 --> 00:00:47.660
-The joint turns from the forward extension of link one. Its bend is therefore plus or minus one hundred and twenty degrees.
+00:00:19.769 --> 00:00:21.083
+Move only the shoulder.
 
 10
-00:00:47.870 --> 00:00:55.360
-For the lower elbow, the shoulder turns clockwise by sixty degrees. Reflect the triangle and both signs reverse.
+00:00:21.157 --> 00:00:22.796
+The entire arm rotates.
 
 11
-00:00:55.460 --> 00:01:00.810
-With three links, step back from the tip to the wrist and solve the same two-link problem.
+00:00:22.870 --> 00:00:24.370
+Bend the elbow instead.
 
 12
-00:01:01.020 --> 00:01:07.460
-The original guide ended with a worked example. The Plotter gives readers a new problem to solve for themselves.
+00:00:24.444 --> 00:00:26.222
+Only link two swings.
 
 13
-00:01:07.560 --> 00:01:12.260
-In the final Plotter mission, grip the fish and deliver it to the basket.
+00:00:26.296 --> 00:00:28.676
+Combine both moves to hit the target.
 
 14
-00:01:12.470 --> 00:01:17.260
-Try a waypoint at zero, point seven five. Both endpoints are reachable.
+00:00:28.861 --> 00:00:33.111
+The elbow must be one link length from the base, so it lies on a circle.
 
 15
-00:01:17.360 --> 00:01:24.410
-But the straight line comes within point six four of the base. The folded arm needs at least point seven zero.
+00:00:33.204 --> 00:00:35.796
+It must also be one link length from the target.
 
 16
-00:01:24.620 --> 00:01:29.660
-Take the fish to the outer rim instead. At four point seven units, the links straighten.
+00:00:35.889 --> 00:00:41.583
+Where the circles cross, both distances are right. Each intersection is a possible elbow.
 
 17
-00:01:29.760 --> 00:01:34.910
-The two elbow poses meet here, so the arm can leave on the other branch.
+00:00:41.778 --> 00:00:48.944
+With unit links and a target one unit to the right, the triangle is equilateral. Its inside angle is sixty degrees.
 
 18
-00:01:35.120 --> 00:01:39.910
-Try going straight to the basket. The fish grazes the gull’s keep-clear zone.
+00:00:49.037 --> 00:00:56.167
+The joint turns from the forward extension of link one. Its bend is therefore plus or minus one hundred and twenty degrees.
 
 19
-00:01:40.010 --> 00:01:42.860
-The gripper needs room for what it carries.
+00:00:56.361 --> 00:01:03.287
+For the lower elbow, the shoulder turns clockwise by sixty degrees. Reflect the triangle and both signs reverse.
 
 20
-00:01:43.070 --> 00:01:48.610
-Add a waypoint at one, two. The fish clears the gull. Lower it to the basket and release.
+00:01:03.333 --> 00:01:04.463
+Check the answer.
 
 21
-00:01:48.820 --> 00:01:51.660
-The short exam returns to the notebook diagrams.
+00:01:04.537 --> 00:01:07.472
+Each link contributes one half horizontally.
 
 22
-00:01:51.760 --> 00:01:58.160
-The lesson is to check the target, the route between points, and the space the whole moving arm needs.
+00:01:07.546 --> 00:01:09.417
+Their vertical components cancel.
+
+23
+00:01:09.491 --> 00:01:11.778
+For three links, step back from the tip.
+
+24
+00:01:11.852 --> 00:01:14.509
+Pointing right leaves the wrist at one, zero.
+
+25
+00:01:14.583 --> 00:01:15.806
+Reverse direction.
+
+26
+00:01:15.880 --> 00:01:20.204
+The wrist now lies two and a half units away, beyond the two-link reach.
+
+27
+00:01:20.278 --> 00:01:24.509
+In the illustrated example, predict which elbow clears the post.
+
+28
+00:01:24.583 --> 00:01:25.991
+The upper link hits it.
+
+29
+00:01:26.065 --> 00:01:29.324
+A high-school reader finished the guide in fifteen minutes.
+
+30
+00:01:29.398 --> 00:01:33.213
+I added the Plotter to let readers apply the geometry themselves.
+
+31
+00:01:33.296 --> 00:01:37.648
+In the final Plotter mission, grip the fish and deliver it to the basket.
+
+32
+00:01:37.843 --> 00:01:42.278
+Try a waypoint at zero, point seven five. Both endpoints are reachable.
+
+33
+00:01:42.370 --> 00:01:48.898
+But the straight line comes within point six four of the base. The folded arm needs at least point seven zero.
+
+34
+00:01:49.093 --> 00:01:53.759
+Take the fish to the outer rim instead. At four point seven units, the links straighten.
+
+35
+00:01:53.852 --> 00:01:58.620
+The two elbow poses meet here, so the arm can leave on the other branch.
+
+36
+00:01:58.815 --> 00:02:03.250
+Try going straight to the basket. The fish grazes the gull’s keep-clear zone.
+
+37
+00:02:03.343 --> 00:02:05.981
+The gripper needs room for what it carries.
+
+38
+00:02:06.176 --> 00:02:11.306
+Add a waypoint at one, two. The fish clears the gull. Lower it to the basket and release.
+
+39
+00:02:11.389 --> 00:02:14.000
+The exam asks where the elbows merge.
+
+40
+00:02:14.074 --> 00:02:16.685
+With unit links, predict x equals two.
+
+41
+00:02:16.759 --> 00:02:18.306
+Then check the diagram.
+
+42
+00:02:18.380 --> 00:02:23.259
+About and credits links the geometry to Lynch and Park, and collision checking to Hauser.
+
+43
+00:02:23.333 --> 00:02:25.574
+Sampling can miss narrow contacts.
+
+44
+00:02:25.648 --> 00:02:27.287
+Move the post below the line.
+
+45
+00:02:27.361 --> 00:02:30.111
+Which elbow clears it now?
+
+46
+00:02:30.185 --> 00:02:31.685
+The upper elbow works.
+
+47
+00:02:31.759 --> 00:02:34.741
+The first link now hits the post in the lower pose.
+
+48
+00:02:34.815 --> 00:02:37.333
+Both poses still reach the same target.
