@@ -1,4 +1,12 @@
 (() => {
+  function followLegacyPlaygroundLink() {
+    if (location.hash !== '#playground' && location.hash !== '#reading') return false;
+    location.replace('playground.html' + location.search + location.hash);
+    return true;
+  }
+  if (followLegacyPlaygroundLink()) return;
+  window.addEventListener('hashchange', followLegacyPlaygroundLink);
+
   const film = document.getElementById('ik-title-film');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches) film.play().catch(() => {});

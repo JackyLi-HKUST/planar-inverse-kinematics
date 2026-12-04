@@ -159,8 +159,15 @@ html[lang^="zh"] .project-heading h1 { letter-spacing: -.025em; }
 .intro-hero .intro-title-film { grid-area: film; width: min(100%, 500px); justify-self: center; }
 .project-question { grid-area: question; max-width: 55ch; margin: 0 auto; font-size: 16px; line-height: 1.5; text-align: center; text-wrap: balance; }
 @media (min-width: 1060px) {
-  .intro-hero { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-template-areas: "heading film" "heading question"; column-gap: clamp(24px, 3.6vw, 64px); }
+  .intro-main { padding: clamp(38px, 3.6vw, 68px) clamp(28px, 3vw, 56px) 80px; }
+  .intro-main > .intro-hero {
+    max-width: 1480px;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    grid-template-areas: "heading film" "heading question";
+    column-gap: clamp(24px, 3vw, 60px);
+  }
   .project-heading { text-align: left; }
+  .project-heading h1 { font-size: clamp(42px, 4.5vw, 84px); }
   .project-links { justify-content: flex-start; }
   .intro-hero .intro-title-film { width: 100%; }
 }

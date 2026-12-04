@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive bilingual introduction to forward and inverse kinematics for a 2-DOF planar robot arm.">
+  <title>Playground — The Geometry of Reaching</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=white-diagrams">
+</head>
+<body data-page="playground">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html" aria-label="The Geometry of Reaching home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><strong data-i18n="brand">The Geometry of Reaching</strong><small>MATH3900 · PLANAR IK</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <p data-i18n="navExplore">EXPLORE</p>
+      <a href="index.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
+      <a class="active" href="playground.html" aria-current="page"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
+      <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
+      <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
+      <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
+      <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
+      <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
+      <p data-i18n="navOnPage">ON THIS PAGE</p>
+      <a href="#playground"><span>↳</span><b data-i18n="navLiveModel">Live model</b></a>
+      <a href="#reading"><span>↳</span><b data-i18n="navReading">Reading the maths</b></a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language"><span class="selected">EN</span><span>繁中</span></button>
+      <p data-i18n="offline">Works fully offline</p>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <header class="hero">
+      <div>
+        <p class="eyebrow"><span data-lang-en>01 · EXPLORE</span><span data-lang-zh>01 · 動手探索</span></p>
+        <h1 data-i18n="homeTitle">How does a robot arm reach a point?</h1>
+        <p class="lede"><span data-lang-en>Try both elbows at the same red target. The pen lands on the same dot. Where would you place a post so that it gets in the way of just one pose?</span><span data-lang-zh>固定紅色目標，試試兩個肘位。筆尖都落在同一點。如果要放一根木柱，只擋住其中一種姿態，你會放在哪裏？</span></p>
+        <nav class="lesson-jumps" aria-label="Related activities / 延伸活動">
+          <a href="ik-plotter.html#obstacle"><span data-lang-en>Test your prediction at the pier</span><span data-lang-zh>到碼頭關驗證你的想法</span></a>
+          <a href="worked-example.html"><span data-lang-en>Read the illustrated version</span><span data-lang-zh>閱讀靜態圖解</span></a>
+        </nav>
+      </div>
+      <a class="quiet-link" href="guide.html"><span data-i18n="learnLink">See the derivation</span> <span aria-hidden="true">→</span></a>
+    </header>
+
+    <section class="playground" id="playground" aria-label="Robot arm interactive playground">
+      <div class="stage-card">
+        <div class="stage-toolbar">
+          <div class="mode-switch" role="group" aria-label="Kinematics mode">
+            <button class="active" id="modeIK" type="button"><span data-i18n="ik">Inverse</span> <small>IK</small></button>
+            <button id="modeFK" type="button"><span data-i18n="fk">Forward</span> <small>FK</small></button>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" title="Reset" aria-label="Reset playground">↻</button>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="robotCanvas" width="900" height="660" aria-label="Interactive two-link robot arm diagram"></canvas>
+          <div class="drag-hint" id="dragHint"><span>↕</span> <span data-i18n="dragHint">Drag the target</span></div>
+          <div class="canvas-legend">
+            <span id="playTargetLegend"><i class="dot target"></i><span data-lang-en>Target T</span><span data-lang-zh>目標 T</span></span>
+            <span id="playTipLegend" hidden><i class="dot tip"></i><span data-lang-en>Gripper P</span><span data-lang-zh>夾爪 P</span></span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="control-card">
+        <div class="status-line"><span class="status-pill" id="reachStatus" data-i18n="reachable">REACHABLE · 2 SOLUTIONS</span><span id="modeDescriptor">IK</span></div>
+
+        <section class="control-section solution-section ik-controls">
+          <h2 data-i18n="chooseSolution">Choose a solution</h2>
+          <div id="branchChoices" class="solution-toggle" role="group" aria-label="Inverse kinematics solution">
+            <button class="active branch-plus" id="elbowUp" type="button" aria-pressed="true"><b>θ₂ &gt; 0</b><small id="upAngles">θ₁ −6.7° · θ₂ 77.3°</small></button>
+            <button class="branch-minus" id="elbowDown" type="button" aria-pressed="false"><b>θ₂ &lt; 0</b><small id="downAngles">θ₁ 59.8° · θ₂ −77.3°</small></button>
+          </div>
+          <output id="branchSingle" class="branch-message" hidden></output>
+          <p id="branchUnavailable" class="branch-message" hidden><span data-lang-en>Move T back within the arm’s reach to compare poses.</span><span data-lang-zh>把 T 移回可達範圍，便可比較姿態。</span></p>
+          <p id="playBranchNote" class="branch-message" hidden><span data-lang-en>Any θ₁ works when θ₂ = 180°. Here are two examples.</span><span data-lang-zh>θ₂ = 180° 時，任何 θ₁ 都可以。這裏只顯示兩個例子。</span></p>
+        </section>
+
+        <section class="control-section ik-controls">
+          <div class="section-heading"><h2 data-i18n="targetPosition">Target position</h2><output id="targetPair">(3.20, 1.60)</output></div>
+          <label class="range-row"><span>x</span><input id="targetX" type="range" min="-6.5" max="6.5" step="0.01" value="3.2"><output id="targetXValue">3.20</output></label>
+          <label class="range-row"><span>y</span><input id="targetY" type="range" min="-6.5" max="6.5" step="0.01" value="1.6"><output id="targetYValue">1.60</output></label>
+        </section>
+
+        <section class="control-section fk-controls" hidden>
+          <div class="section-heading"><h2 data-i18n="jointAngles">Joint angles</h2><output id="anglePair">(−20°, 75°)</output></div>
+          <label class="range-row"><span>θ₁</span><input id="theta1" type="range" min="-180" max="180" step="0.1" value="-20"><output id="theta1Value">−20°</output></label>
+          <label class="range-row"><span>θ₂</span><input id="theta2" type="range" min="-180" max="180" step="0.1" value="75"><output id="theta2Value">75°</output></label>
+        </section>
+
+        <details class="lesson-disclosure play-options">
+          <summary><span data-lang-en>Geometry, link lengths and formulas</span><span data-lang-zh>幾何輔助、連桿長度與公式</span></summary>
+          <div class="play-geometry-options">
+            <label class="check-control"><input id="showGeometry" type="checkbox"><span data-i18n="geometry">Geometry</span></label>
+            <label class="check-control"><input id="showWorkspace" type="checkbox" checked><span data-i18n="workspace">Workspace</span></label>
+          </div>
+        <section class="control-section">
+          <div class="section-heading"><h2 data-i18n="linkLengths">Link lengths</h2><output id="lengthPair">2.7 + 2.0</output></div>
+          <label class="range-row"><span>L₁</span><input id="length1" type="range" min="1.2" max="3.2" step="0.1" value="2.7"><output id="length1Value">2.7</output></label>
+          <label class="range-row"><span>L₂</span><input id="length2" type="range" min="1.0" max="3.0" step="0.1" value="2.0"><output id="length2Value">2.0</output></label>
+        </section>
+
+        <section class="formula-card" aria-live="polite">
+          <div class="formula-label"><span id="formulaMode">IK</span><span data-i18n="liveCalculation">LIVE CALCULATION</span></div>
+          <div id="ikFormula">
+            <p id="ikSpecial" hidden><span data-lang-en>At the origin with equal links, θ₁ is free and θ₂ = 180°.</span><span data-lang-zh>兩段等長而目標在原點時，θ₁ 可以任意選擇，θ₂ = 180°。</span></p>
+            <div id="ikRegular">
+            <p>cos θ₂ = c₂ = <span class="fraction"><span>x² + y² − L₁² − L₂²</span><span>2L₁L₂</span></span></p>
+            <p class="substitution" id="c2Substitution">= (12.80 − 7.29 − 4.00) / 10.80</p>
+            <p class="result">θ₂ = <strong id="theta2Result">77.3°</strong></p>
+            <p>θ₁ = atan2(y,x) − atan2(L₂sinθ₂, L₁+L₂cosθ₂)</p>
+            <p class="result">θ₁ = <strong id="theta1Result">−6.7°</strong></p>
+            </div>
+          </div>
+          <div id="fkFormula" hidden>
+            <p>x = L₁cosθ₁ + L₂cos(θ₁+θ₂)</p>
+            <p class="substitution" id="xSubstitution"></p>
+            <p>y = L₁sinθ₁ + L₂sin(θ₁+θ₂)</p>
+            <p class="result">(x, y) = <strong id="xyResult"></strong></p>
+          </div>
+        </section>
+        <div class="playground-angle-key">
+          <p><b class="math-blue">θ₁</b><span data-lang-en>: +x axis → link 1</span><span data-lang-zh>：正 x 軸 → 第一段連桿</span></p>
+          <p><b class="math-orange">θ₂</b><span data-lang-en>: link 1 forward → link 2</span><span data-lang-zh>：第一段向前方向 → 第二段連桿</span></p>
+          <a href="guide.html#convention"><span data-lang-en>See the angle convention →</span><span data-lang-zh>查看完整角度定義 →</span></a>
+        </div>
+        </details>
+      </aside>
+    </section>
+
+    <section class="reading-section" id="reading">
+      <div><p class="eyebrow" data-i18n="whatSeeing">WHAT YOU ARE SEEING</p><h2 data-i18n="oneTargetTitle">One target can have two answers.</h2></div>
+      <div class="reading-grid">
+        <article><span class="number">01</span><h3 data-i18n="circleOneTitle">The elbow lies on two circles</h3><p data-i18n="circleOneText">It must be L₁ from the base and L₂ from the target. Their intersections are the only possible elbow positions.</p></article>
+        <article><span class="number">02</span><h3 data-i18n="circleTwoTitle">Two intersections, two poses</h3><p data-i18n="circleTwoText">The two intersections sit on opposite sides of OT. Their elbow angles have opposite signs, but both arms reach the same point.</p></article>
+        <article><span class="number">03</span><h3 data-i18n="circleThreeTitle">No intersection, no solution</h3><p data-i18n="circleThreeText">If the target is too far away—or too close when the links differ—the arm cannot reach it.</p></article>
+      </div>
+      <nav class="lesson-route" aria-label="Learning route">
+        <a href="guide.html"><small>2R</small><span data-lang-en>Why two poses?</span><span data-lang-zh>為甚麼有兩種姿態？</span><i aria-hidden="true">→</i></a>
+        <a href="ik-plotter.html"><small>IK</small><span data-lang-en>Program a path for the whole arm</span><span data-lang-zh>為整支手臂編一條走得通的路</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </section>
+  </main>
+
+  <script src="assets/course-progress.js?v=exam-1"></script>
+  <script src="assets/i18n.js?v=project-title"></script>
+  <script src="assets/kinematics.js?v=learning-route"></script>
+  <script src="assets/arm-drawing.js?v=bay-arm"></script>
+  <script src="assets/playground.js?v=bay-arm"></script>
+</body>
+</html>

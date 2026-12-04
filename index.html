@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive bilingual introduction to forward and inverse kinematics for a 2-DOF planar robot arm.">
-  <title>Playground — The Geometry of Reaching</title>
+  <meta name="description" content="Why forward and inverse kinematics matter in robotics, introduced through an approachable 2-DOF planar robot arm.">
+  <meta name="author" content="Li Chun Kit">
+  <title>The Geometry of Reaching</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=white-diagrams">
+  <link rel="stylesheet" href="assets/styles.css?v=introduction-home">
 </head>
-<body data-page="playground">
+<body data-page="introduction">
   <a class="skip-link" href="#main">Skip to content</a>
   <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
   <aside class="sidebar" id="sidebar">
@@ -18,140 +19,157 @@
     </a>
     <nav class="nav" aria-label="Main navigation">
       <p data-i18n="navExplore">EXPLORE</p>
-      <a href="introduction.html"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
-      <a class="active" href="index.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
+      <a class="active" href="index.html" aria-current="page"><span>00</span><b><span data-lang-en>Introduction</span><span data-lang-zh>導論</span></b></a>
+      <a href="playground.html"><span>01</span><b data-i18n="navPlayground">Playground</b></a>
       <a href="game.html"><span>02</span><b><span data-lang-en>Target Challenge (Game)</span><span data-lang-zh>目標挑戰（遊戲）</span></b></a>
       <a href="ik-plotter.html"><span>03</span><b><span data-lang-en>IK Plotter (Game)</span><span data-lang-zh>IK 畫圖挑戰（遊戲）</span></b></a>
       <a href="guide.html"><span>04</span><b data-i18n="navGuide">How it works</b></a>
       <a href="exam.html"><span>05</span><b><span data-lang-en>Exam</span><span data-lang-zh>小測驗</span></b></a>
       <a href="about.html"><span>06</span><b><span data-lang-en>About &amp; credits</span><span data-lang-zh>關於與鳴謝</span></b></a>
       <p data-i18n="navOnPage">ON THIS PAGE</p>
-      <a href="#playground"><span>↳</span><b data-i18n="navLiveModel">Live model</b></a>
-      <a href="#reading"><span>↳</span><b data-i18n="navReading">Reading the maths</b></a>
+      <a href="#why"><span>·</span><b><span data-lang-en>The inverse problem</span><span data-lang-zh>逆問題</span></b></a>
+      <a href="#lab-example"><span>·</span><b><span data-lang-en>A robot in the lab</span><span data-lang-zh>實驗室裡的機械臂</span></b></a>
+      <a href="#fk-ik"><span>·</span><b><span data-lang-en>FK and IK</span><span data-lang-zh>FK 與 IK</span></b></a>
+      <a href="#workflow"><span>·</span><b><span data-lang-en>The mathematical journey</span><span data-lang-zh>數學推理路線</span></b></a>
+      <a href="#scope"><span>·</span><b><span data-lang-en>What we will learn</span><span data-lang-zh>我們會學甚麼</span></b></a>
     </nav>
     <div class="sidebar-foot">
       <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language"><span class="selected">EN</span><span>繁中</span></button>
-      <p data-i18n="offline">Works fully offline</p>
+      <p><span data-lang-en>Lessons work offline</span><span data-lang-zh>教學內容可離線使用</span></p>
     </div>
   </aside>
 
-  <main id="main" class="main">
-    <header class="hero">
-      <div>
-        <p class="eyebrow"><span data-lang-en>01 · EXPLORE</span><span data-lang-zh>01 · 動手探索</span></p>
-        <h1 data-i18n="homeTitle">How does a robot arm reach a point?</h1>
-        <p class="lede"><span data-lang-en>Try both elbows at the same red target. The pen lands on the same dot. Where would you place a post so that it gets in the way of just one pose?</span><span data-lang-zh>固定紅色目標，試試兩個肘位。筆尖都落在同一點。如果要放一根木柱，只擋住其中一種姿態，你會放在哪裏？</span></p>
-        <nav class="lesson-jumps" aria-label="Related activities / 延伸活動">
-          <a href="ik-plotter.html#obstacle"><span data-lang-en>Test your prediction at the pier</span><span data-lang-zh>到碼頭關驗證你的想法</span></a>
-          <a href="worked-example.html"><span data-lang-en>Read the illustrated version</span><span data-lang-zh>閱讀靜態圖解</span></a>
-        </nav>
+  <main id="main" class="main intro-main">
+    <header class="intro-hero">
+      <div class="project-heading">
+        <h1><span data-lang-en>The Geometry of Reaching</span><span data-lang-zh>伸手可及的幾何</span></h1>
+        <p class="project-author"><a href="https://jackyli-hkust.github.io/">Li Chun Kit</a></p>
+        <p class="project-course"><span data-lang-en>HKUST MATH3900 · Communicating Mathematics to the Public</span><span data-lang-zh>香港科技大學 MATH3900 · 向公眾傳播數學</span></p>
+        <div class="project-links">
+          <a class="project-pdf" href="paper/the-geometry-of-reaching.pdf" type="application/pdf"><span data-lang-en>Project paper</span><span data-lang-zh>專題報告</span></a>
+          <a href="guide.html"><span data-lang-en>How it works</span><span data-lang-zh>原理解說</span></a>
+          <a href="playground.html"><span data-lang-en>Playground</span><span data-lang-zh>互動實驗室</span></a>
+        </div>
       </div>
-      <a class="quiet-link" href="guide.html"><span data-i18n="learnLink">See the derivation</span> <span aria-hidden="true">→</span></a>
+      <figure class="intro-title-film" aria-describedby="title-film-description">
+        <video id="ik-title-film" controls muted playsinline preload="none" poster="assets/ik-title-poster.png" width="1280" height="700" aria-labelledby="title-film-description">
+          <source src="assets/ik-title.mp4" type="video/mp4">
+          <img src="assets/ik-title-poster.png" alt="I K" width="1280" height="700">
+        </video>
+        <p class="sr-title-description" id="title-film-description"><span data-lang-en>A pen arm writes I and K. A second arm closes its jaws on the red pin, moves K alongside I, then releases it. The readings show the pen arm’s signed elbow angle and the angle between the two jaws.</span><span data-lang-zh>一支機械臂寫出 I 和 K。另一支機械臂夾住紅色圓銷，把 K 移到 I 旁邊對齊，再鬆開。讀數分別顯示筆臂的有向肘角和兩爪之間的夾角。</span></p>
+      </figure>
+      <p class="project-question"><span data-lang-en>Pick a point on the pen stroke. Can two different pairs of joint angles put the pen in exactly the same place?</span><span data-lang-zh>在筆畫上選一點。兩組不同的關節角度，可以讓筆尖碰到同一個點嗎？</span></p>
     </header>
 
-    <section class="playground" id="playground" aria-label="Robot arm interactive playground">
-      <div class="stage-card">
-        <div class="stage-toolbar">
-          <div class="mode-switch" role="group" aria-label="Kinematics mode">
-            <button class="active" id="modeIK" type="button"><span data-i18n="ik">Inverse</span> <small>IK</small></button>
-            <button id="modeFK" type="button"><span data-i18n="fk">Forward</span> <small>FK</small></button>
-          </div>
-          <button class="icon-button" id="resetButton" type="button" title="Reset" aria-label="Reset playground">↻</button>
-        </div>
-        <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="robotCanvas" width="900" height="660" aria-label="Interactive two-link robot arm diagram"></canvas>
-          <div class="drag-hint" id="dragHint"><span>↕</span> <span data-i18n="dragHint">Drag the target</span></div>
-          <div class="canvas-legend">
-            <span id="playTargetLegend"><i class="dot target"></i><span data-lang-en>Target T</span><span data-lang-zh>目標 T</span></span>
-            <span id="playTipLegend" hidden><i class="dot tip"></i><span data-lang-en>Gripper P</span><span data-lang-zh>夾爪 P</span></span>
-          </div>
-        </div>
+    <section class="intro-section why-section" id="why">
+      <div class="intro-section-heading">
+        <p class="eyebrow"><span data-lang-en>THE MATHEMATICAL QUESTION</span><span data-lang-zh>數學核心問題</span></p>
+        <h2><span data-lang-en>Going backwards through a function is not always a function.</span><span data-lang-zh>把函數反過來求，不一定仍然是單值函數。</span></h2>
       </div>
-
-      <aside class="control-card">
-        <div class="status-line"><span class="status-pill" id="reachStatus" data-i18n="reachable">REACHABLE · 2 SOLUTIONS</span><span id="modeDescriptor">IK</span></div>
-
-        <section class="control-section solution-section ik-controls">
-          <h2 data-i18n="chooseSolution">Choose a solution</h2>
-          <div id="branchChoices" class="solution-toggle" role="group" aria-label="Inverse kinematics solution">
-            <button class="active branch-plus" id="elbowUp" type="button" aria-pressed="true"><b>θ₂ &gt; 0</b><small id="upAngles">θ₁ −6.7° · θ₂ 77.3°</small></button>
-            <button class="branch-minus" id="elbowDown" type="button" aria-pressed="false"><b>θ₂ &lt; 0</b><small id="downAngles">θ₁ 59.8° · θ₂ −77.3°</small></button>
-          </div>
-          <output id="branchSingle" class="branch-message" hidden></output>
-          <p id="branchUnavailable" class="branch-message" hidden><span data-lang-en>Move T back within the arm’s reach to compare poses.</span><span data-lang-zh>把 T 移回可達範圍，便可比較姿態。</span></p>
-          <p id="playBranchNote" class="branch-message" hidden><span data-lang-en>Any θ₁ works when θ₂ = 180°. Here are two examples.</span><span data-lang-zh>θ₂ = 180° 時，任何 θ₁ 都可以。這裏只顯示兩個例子。</span></p>
-        </section>
-
-        <section class="control-section ik-controls">
-          <div class="section-heading"><h2 data-i18n="targetPosition">Target position</h2><output id="targetPair">(3.20, 1.60)</output></div>
-          <label class="range-row"><span>x</span><input id="targetX" type="range" min="-6.5" max="6.5" step="0.01" value="3.2"><output id="targetXValue">3.20</output></label>
-          <label class="range-row"><span>y</span><input id="targetY" type="range" min="-6.5" max="6.5" step="0.01" value="1.6"><output id="targetYValue">1.60</output></label>
-        </section>
-
-        <section class="control-section fk-controls" hidden>
-          <div class="section-heading"><h2 data-i18n="jointAngles">Joint angles</h2><output id="anglePair">(−20°, 75°)</output></div>
-          <label class="range-row"><span>θ₁</span><input id="theta1" type="range" min="-180" max="180" step="0.1" value="-20"><output id="theta1Value">−20°</output></label>
-          <label class="range-row"><span>θ₂</span><input id="theta2" type="range" min="-180" max="180" step="0.1" value="75"><output id="theta2Value">75°</output></label>
-        </section>
-
-        <details class="lesson-disclosure play-options">
-          <summary><span data-lang-en>Geometry, link lengths and formulas</span><span data-lang-zh>幾何輔助、連桿長度與公式</span></summary>
-          <div class="play-geometry-options">
-            <label class="check-control"><input id="showGeometry" type="checkbox"><span data-i18n="geometry">Geometry</span></label>
-            <label class="check-control"><input id="showWorkspace" type="checkbox" checked><span data-i18n="workspace">Workspace</span></label>
-          </div>
-        <section class="control-section">
-          <div class="section-heading"><h2 data-i18n="linkLengths">Link lengths</h2><output id="lengthPair">2.7 + 2.0</output></div>
-          <label class="range-row"><span>L₁</span><input id="length1" type="range" min="1.2" max="3.2" step="0.1" value="2.7"><output id="length1Value">2.7</output></label>
-          <label class="range-row"><span>L₂</span><input id="length2" type="range" min="1.0" max="3.0" step="0.1" value="2.0"><output id="length2Value">2.0</output></label>
-        </section>
-
-        <section class="formula-card" aria-live="polite">
-          <div class="formula-label"><span id="formulaMode">IK</span><span data-i18n="liveCalculation">LIVE CALCULATION</span></div>
-          <div id="ikFormula">
-            <p id="ikSpecial" hidden><span data-lang-en>At the origin with equal links, θ₁ is free and θ₂ = 180°.</span><span data-lang-zh>兩段等長而目標在原點時，θ₁ 可以任意選擇，θ₂ = 180°。</span></p>
-            <div id="ikRegular">
-            <p>cos θ₂ = c₂ = <span class="fraction"><span>x² + y² − L₁² − L₂²</span><span>2L₁L₂</span></span></p>
-            <p class="substitution" id="c2Substitution">= (12.80 − 7.29 − 4.00) / 10.80</p>
-            <p class="result">θ₂ = <strong id="theta2Result">77.3°</strong></p>
-            <p>θ₁ = atan2(y,x) − atan2(L₂sinθ₂, L₁+L₂cosθ₂)</p>
-            <p class="result">θ₁ = <strong id="theta1Result">−6.7°</strong></p>
-            </div>
-          </div>
-          <div id="fkFormula" hidden>
-            <p>x = L₁cosθ₁ + L₂cos(θ₁+θ₂)</p>
-            <p class="substitution" id="xSubstitution"></p>
-            <p>y = L₁sinθ₁ + L₂sin(θ₁+θ₂)</p>
-            <p class="result">(x, y) = <strong id="xyResult"></strong></p>
-          </div>
-        </section>
-        <div class="playground-angle-key">
-          <p><b class="math-blue">θ₁</b><span data-lang-en>: +x axis → link 1</span><span data-lang-zh>：正 x 軸 → 第一段連桿</span></p>
-          <p><b class="math-orange">θ₂</b><span data-lang-en>: link 1 forward → link 2</span><span data-lang-zh>：第一段向前方向 → 第二段連桿</span></p>
-          <a href="guide.html#convention"><span data-lang-en>See the angle convention →</span><span data-lang-zh>查看完整角度定義 →</span></a>
-        </div>
-        </details>
-      </aside>
+      <div class="why-grid">
+        <article><span class="intro-number">01</span><h3><span data-lang-en>Build a mathematical model</span><span data-lang-zh>建立數學模型</span></h3><p data-lang-en>Two link lengths and two angles determine a point in the plane. The physical arm becomes a map from an angle pair to a coordinate pair.</p><p data-lang-zh>兩條連桿的長度與兩個角度可決定平面上一個點。機械臂因而變成一個由角度對映射至座標對的數學模型。</p></article>
+        <article><span class="intro-number">02</span><h3><span data-lang-en>The forward map is single-valued</span><span data-lang-zh>正向映射是單值的</span></h3><p data-lang-en>Every chosen pair (θ₁,θ₂) produces exactly one end point (x,y). This is a familiar function: one input gives one output.</p><p data-lang-zh>每一組 (θ₁,θ₂) 都只會產生一個末端位置 (x,y)。這是熟悉的函數概念：一個輸入對應一個輸出。</p></article>
+        <article><span class="intro-number">03</span><h3><span data-lang-en>One point can have two answers</span><span data-lang-zh>一個點可以有兩組答案</span></h3><p data-lang-en>With two unequal links, a point inside the reachable ring gives two poses. On either boundary they merge into one. Outside the ring there is no solution.</p><p data-lang-zh>兩段連桿長度不同時，可達圓環內的點有兩種姿態。在圓環的內外邊界，兩種姿態合而為一。圓環以外則無解。</p></article>
+      </div>
     </section>
 
-    <section class="reading-section" id="reading">
-      <div><p class="eyebrow" data-i18n="whatSeeing">WHAT YOU ARE SEEING</p><h2 data-i18n="oneTargetTitle">One target can have two answers.</h2></div>
-      <div class="reading-grid">
-        <article><span class="number">01</span><h3 data-i18n="circleOneTitle">The elbow lies on two circles</h3><p data-i18n="circleOneText">It must be L₁ from the base and L₂ from the target. Their intersections are the only possible elbow positions.</p></article>
-        <article><span class="number">02</span><h3 data-i18n="circleTwoTitle">Two intersections, two poses</h3><p data-i18n="circleTwoText">The two intersections sit on opposite sides of OT. Their elbow angles have opposite signs, but both arms reach the same point.</p></article>
-        <article><span class="number">03</span><h3 data-i18n="circleThreeTitle">No intersection, no solution</h3><p data-i18n="circleThreeText">If the target is too far away—or too close when the links differ—the arm cannot reach it.</p></article>
+    <section class="intro-section lab-example" id="lab-example" aria-labelledby="lab-title">
+      <div class="intro-section-heading">
+        <p class="eyebrow"><span data-lang-en>IN THE LAB</span><span data-lang-zh>實驗室示例</span></p>
+        <h2 id="lab-title"><span data-lang-en>Where should the tool meet the bottle?</span><span data-lang-zh>工具應該在哪裏碰到瓶子？</span></h2>
+        <p class="lede" data-lang-en>Watch the tool in the MEReQ experiment. Before it can push the bottle, it has to reach a point on its side. That first contact gives us a smaller mathematical question to study on paper: which joint angles put the tip there?</p>
+        <p class="lede" data-lang-zh>留意 MEReQ 實驗裡的工具。要推動瓶子，工具得先碰到瓶身的一點。只看接觸的一刻，就有一個可以在紙上研究的問題：哪一組角度能讓末端到達那裏？</p>
       </div>
-      <nav class="lesson-route" aria-label="Learning route">
-        <a href="guide.html"><small>2R</small><span data-lang-en>Why two poses?</span><span data-lang-zh>為甚麼有兩種姿態？</span><i aria-hidden="true">→</i></a>
-        <a href="ik-plotter.html"><small>IK</small><span data-lang-en>Program a path for the whole arm</span><span data-lang-zh>為整支手臂編一條走得通的路</span><i aria-hidden="true">→</i></a>
-      </nav>
+      <figure class="lab-film">
+        <div class="intro-demo-frame">
+          <p id="mereq-offline" class="lab-offline"><span data-lang-en>The tool meets the side of the bottle near its base. The research film is available online.</span><span data-lang-zh>工具在瓶身近底部的位置接觸瓶子。研究影片可連線觀看。</span></p>
+          <img id="mereq-preview" data-src="https://i.ytimg.com/vi/Cog_cH90_80/maxresdefault.jpg" referrerpolicy="no-referrer" alt="" width="1280" height="720" aria-labelledby="lab-still-description" hidden>
+          <iframe id="mereq-player" title="MEReQ bottle-pushing experiment / MEReQ 推瓶實驗" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
+        </div>
+        <figcaption><span class="sr-title-description" id="lab-still-description"><span data-lang-en>A yellow industrial arm touches a green bottle near its base.</span><span data-lang-zh>黃色機械臂從側面接觸綠色瓶子的底部。</span></span><a href="https://thomaschen98.github.io/mereq.github.io/"><span data-lang-en>MEReQ · Yuxin Chen et al. · CoRL 2025 ↗</span><span data-lang-zh>MEReQ · Yuxin Chen 等 · CoRL 2025 ↗</span></a></figcaption>
+      </figure>
     </section>
+
+    <section class="intro-section fkik-section" id="fk-ik">
+      <div class="intro-section-heading">
+        <p class="eyebrow"><span data-lang-en>TWO DIRECTIONS</span><span data-lang-zh>兩個方向</span></p>
+        <h2><span data-lang-en>Forward kinematics evaluates a function. Inverse kinematics solves an equation.</span><span data-lang-zh>正運動學是求函數值；逆運動學是解方程。</span></h2>
+      </div>
+      <div class="kinematics-compare">
+        <article class="kinematics-card fk-card">
+          <span class="kinematics-tag">FK · FORWARD</span>
+          <h3><span data-lang-en>Angles → position</span><span data-lang-zh>角度 → 位置</span></h3>
+          <div class="mapping"><b>(θ₁, θ₂)</b><span>→</span><b>(x,y)</b></div>
+          <p data-lang-en>If the joint angles are already known, FK calculates where the end effector will be. For a simple arm, this is a direct substitution into sine and cosine formulas.</p>
+          <p data-lang-zh>若關節角度已知，FK 計算末端將到達哪裏。對簡單機械臂而言，這通常是把角度直接代入正弦、餘弦公式。</p>
+          <p class="question">F(θ₁,θ₂) = (x,y)</p>
+        </article>
+        <article class="kinematics-card ik-card">
+          <span class="kinematics-tag">IK · INVERSE</span>
+          <h3><span data-lang-en>Position → angles</span><span data-lang-zh>位置 → 角度</span></h3>
+          <div class="mapping"><b>(x,y)</b><span>→</span><b>(θ₁, θ₂)</b></div>
+          <p data-lang-en>If the desired position is known, IK finds all joint-angle pairs that reach it, counting angles that differ by a full turn as the same.</p>
+          <p data-lang-zh>如果已知目標位置，IK 就找出所有能到達該處的角度組合。相差整圈的角度視為相同。</p>
+          <p class="question">{ (θ₁, θ₂) : F(θ₁, θ₂) = (x, y) }</p>
+        </article>
+      </div>
+      <div class="ik-importance">
+        <strong><span data-lang-en>Why the second answer matters</span><span data-lang-zh>為甚麼第二組解很重要？</span></strong>
+        <p data-lang-en>Both poses can reach the same point, yet an obstacle may block one pose and leave room for the other. <a href="ik-plotter.html#obstacle">Try drawing the same line with both elbows.</a></p>
+        <p data-lang-zh>兩種姿態都能到達同一點，但障礙物可能只擋住其中一種。<a href="ik-plotter.html#obstacle">試用兩種肘位畫同一條線。</a></p>
+      </div>
+    </section>
+
+    <section class="intro-section workflow-section" id="workflow">
+      <div class="intro-section-heading">
+        <p class="eyebrow"><span data-lang-en>THE ARGUMENT</span><span data-lang-zh>推理路線</span></p>
+        <h2><span data-lang-en>The whole solution is a chain of elementary geometry.</span><span data-lang-zh>完整解法是一條由基礎幾何組成的邏輯鏈。</span></h2>
+      </div>
+      <div class="robot-workflow" aria-label="Inverse kinematics mathematical argument">
+        <article><span>1</span><small data-lang-en>GIVEN</small><small data-lang-zh>已知</small><b data-lang-en>Name the target</b><b data-lang-zh>寫出目標座標</b><code>T=(x,y)</code></article>
+        <i aria-hidden="true">→</i>
+        <article><span>2</span><small data-lang-en>DISTANCE</small><small data-lang-zh>距離</small><b data-lang-en>Use Pythagoras</b><b data-lang-zh>使用勾股定理</b><code>r=√(x²+y²)</code></article>
+        <i aria-hidden="true">→</i>
+        <article class="active"><span>3</span><small data-lang-en>EXISTENCE</small><small data-lang-zh>存在性</small><b data-lang-en>Test reachability</b><b data-lang-zh>檢查可達性</b><code>|L₁−L₂| ≤ r ≤ L₁+L₂</code></article>
+        <i aria-hidden="true">→</i>
+        <article><span>4</span><small data-lang-en>SOLVE</small><small data-lang-zh>求解</small><b data-lang-en>Apply cosine law</b><b data-lang-zh>使用餘弦定理</b><code>θ₂, then θ₁</code></article>
+        <i aria-hidden="true">→</i>
+        <article><span>5</span><small data-lang-en>INTERPRET</small><small data-lang-zh>解釋</small><b data-lang-en>Count the branches</b><b data-lang-zh>理解兩個分支</b><code>0, 1 or 2 solutions</code></article>
+      </div>
+    </section>
+
+    <section class="intro-section scope-section" id="scope">
+      <figure class="scope-figure">
+        <img src="assets/robot-arm-nih.png" alt="Illustration of a multi-jointed industrial robot arm" width="960" height="715">
+        <figcaption><span data-lang-en>Real arms may have six or more joints. We simplify one plane and two rotating joints so every idea remains visible.</span><span data-lang-zh>真實機械臂可以有六個或更多關節。我們先把問題簡化為一個平面和兩個旋轉關節，讓每個數學關係都看得見。</span></figcaption>
+      </figure>
+      <div class="scope-copy">
+        <p class="eyebrow"><span data-lang-en>THE MODEL IN THIS WEBSITE</span><span data-lang-zh>本網站的模型</span></p>
+        <h2><span data-lang-en>Start small: a 2D arm with two joints.</span><span data-lang-zh>從小模型開始：二維、兩個關節的機械臂。</span></h2>
+        <p data-lang-en>This introduction is designed for curious secondary-school students. It keeps the robot simple enough to solve by hand while preserving the central inverse-kinematics ideas used by larger systems.</p>
+        <p data-lang-zh>這份內容是為初中至高中程度的學生而設。模型足夠簡單，可以用紙筆推導；同時仍保留大型機器人系統中最核心的逆運動學思想。</p>
+        <div class="scope-list">
+          <article><b><span data-lang-en>Geometry we use</span><span data-lang-zh>會用到的幾何</span></b><p><span data-lang-en>Pythagoras, circles and intersections, the law of cosines, and basic trigonometry.</span><span data-lang-zh>勾股定理、圓與交點、餘弦定理，以及基礎三角學。</span></p></article>
+          <article><b><span data-lang-en>Questions we answer</span><span data-lang-zh>我們會回答的問題</span></b><p><span data-lang-en>Can the arm reach the target? Which angles work? Why can there be two answers—or none?</span><span data-lang-zh>機械臂能否到達目標？哪些角度有效？為何會有兩個解，甚至沒有解？</span></p></article>
+          <article><b><span data-lang-en>From one point to a drawing</span><span data-lang-zh>從一個點到一幅畫</span></b><p><span data-lang-en>Find the two elbow positions in the Playground. In <a href="ik-plotter.html">IK Plotter</a>, choose a route through the reachable ring and an elbow position that leaves room for both links.</span><span data-lang-zh>先在互動實驗室找出兩個肘位，再到<a href="ik-plotter.html">畫圖挑戰</a>編一條能在可達圓環內走完的路，並選擇讓兩段連桿都能通過的肘位。</span></p></article>
+          <article><b><span data-lang-en>One extra link</span><span data-lang-zh>多一段連桿</span></b><p><span data-lang-en>Learn to <a href="guide-three.html">solve a three-link arm</a> when the tip position and direction are both specified.</span><span data-lang-zh>當末端的位置和方向都已知時，學習怎樣<a href="guide-three.html">求出三連桿的關節角度</a>。</span></p></article>
+        </div>
+        <p class="reading-check"><button type="button" class="lesson-button" data-read="intro"><span data-lang-en>Mark as read</span><span data-lang-zh>標記為已讀</span></button></p>
+        <div class="intro-actions closing-actions">
+          <a class="primary-link" href="playground.html"><span data-lang-en>Try the 2-DOF playground</span><span data-lang-zh>開始 2-DOF 互動實驗</span><span aria-hidden="true">→</span></a>
+          <a class="quiet-link" href="guide.html"><span data-lang-en>Then explain the maths</span><span data-lang-zh>再理解背後數學</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="intro-credits">
+      <p><span data-lang-en>Illustration credit:</span><span data-lang-zh>插圖來源：</span> <a href="https://commons.wikimedia.org/wiki/File:Robot_Arm_(NIH_BioArt_457).png">NIAID / Ryan Kissinger</a> (U.S. public domain).</p>
+      <a href="playground.html"><span data-lang-en>Continue to Playground 01</span><span data-lang-zh>繼續前往 01 互動實驗室</span> →</a>
+    </footer>
   </main>
 
   <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=project-title"></script>
-  <script src="assets/kinematics.js?v=learning-route"></script>
-  <script src="assets/arm-drawing.js?v=bay-arm"></script>
-  <script src="assets/playground.js?v=bay-arm"></script>
+  <script src="assets/introduction.js?v=introduction-home"></script>
 </body>
 </html>

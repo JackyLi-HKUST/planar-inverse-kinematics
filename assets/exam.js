@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const answerChoices = questions.map(field => field.querySelector('input[data-answer]'));
   let grade = null, edited = false, generating = false;
   const steps = [
-    ['intro','introduction.html','Read and mark the introduction','閱讀導論並標記為已讀'],
-    ['playground','index.html#playground','Move the arm or target in the Playground','在互動實驗室移動手臂或目標'],
+    ['intro','index.html','Read and mark the introduction','閱讀導論並標記為已讀'],
+    ['playground','playground.html#playground','Move the arm or target in the Playground','在互動實驗室移動手臂或目標'],
     ['target','game.html','Hit one target in the timed game','在限時目標挑戰中命中一次'],
     ['inks','ik-plotter.html','Finish all seven IK Plotter missions','完成 IK 畫圖挑戰七關'],
     ['two','guide.html','Read and mark the two-link guide','閱讀雙連桿解說並標記為已讀'],
