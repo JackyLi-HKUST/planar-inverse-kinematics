@@ -7,7 +7,7 @@
   <meta name="author" content="Li Chun Kit">
   <title>The Geometry of Reaching</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=introduction-cover">
+  <link rel="stylesheet" href="assets/styles.css?v=introduction-loop">
 </head>
 <body data-page="introduction">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,10 +53,11 @@
         </div>
       </div>
       <figure class="intro-title-film" aria-describedby="title-film-description">
-        <video id="ik-title-film" controls muted playsinline preload="none" poster="assets/ik-title-poster.png" width="1280" height="700" aria-labelledby="title-film-description">
+        <video id="ik-title-film" loop muted playsinline preload="none" poster="assets/ik-title-poster.png" width="1280" height="700" aria-labelledby="title-film-description">
           <source src="assets/ik-title.mp4" type="video/mp4">
           <img src="assets/ik-title-poster.png" alt="I K" width="1280" height="700">
         </video>
+        <button id="ik-title-toggle" class="intro-film-toggle" type="button" aria-controls="ik-title-film" aria-label="Play animation" hidden></button>
         <p class="sr-title-description" id="title-film-description"><span data-lang-en>A pen arm writes I and K. A second arm closes its jaws on the red pin, moves K alongside I, then releases it. The readings show the pen arm’s signed elbow angle and the angle between the two jaws.</span><span data-lang-zh>一支機械臂寫出 I 和 K。另一支機械臂夾住紅色圓銷，把 K 移到 I 旁邊對齊，再鬆開。讀數分別顯示筆臂的有向肘角和兩爪之間的夾角。</span></p>
       </figure>
       <p class="project-question"><span data-lang-en>Pick a point on the pen stroke. Can two different pairs of joint angles put the pen in exactly the same place?</span><span data-lang-zh>在筆畫上選一點。兩組不同的關節角度，可以讓筆尖碰到同一個點嗎？</span></p>
@@ -171,6 +172,6 @@
 
   <script src="assets/course-progress.js?v=exam-1"></script>
   <script src="assets/i18n.js?v=interactive-guide"></script>
-  <script src="assets/introduction.js?v=introduction-home"></script>
+  <script src="assets/introduction.js?v=introduction-loop"></script>
 </body>
 </html>

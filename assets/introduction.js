@@ -8,8 +8,31 @@
   window.addEventListener('hashchange', followLegacyPlaygroundLink);
 
   const film = document.getElementById('ik-title-film');
+  const filmToggle = document.getElementById('ik-title-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!reducedMotion.matches) film.play().catch(() => {});
+  function updateFilmToggle() {
+    const playing = !film.paused;
+    const chinese = document.documentElement.lang.startsWith('zh');
+    filmToggle.dataset.playing = String(playing);
+    filmToggle.setAttribute('aria-label', playing
+      ? (chinese ? '暫停動畫' : 'Pause animation')
+      : (chinese ? '播放動畫' : 'Play animation'));
+  }
+
+  function playFilm() {
+    film.play().catch(updateFilmToggle);
+  }
+
+  film.addEventListener('play', updateFilmToggle);
+  film.addEventListener('pause', updateFilmToggle);
+  window.addEventListener('languagechange', updateFilmToggle);
+  filmToggle.addEventListener('click', () => {
+    if (film.paused) playFilm();
+    else film.pause();
+  });
+  updateFilmToggle();
+  filmToggle.hidden = false;
+  if (!reducedMotion.matches) playFilm();
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) film.pause();
   });
