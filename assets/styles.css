@@ -141,9 +141,20 @@ input[type="range"] { width: 100%; height: 3px; accent-color: var(--ink); cursor
 .primary-link:hover { background: #34373d; }
 
 /* Introduction */
-.intro-main { padding-top: clamp(28px, 3vw, 44px); }
+.main.intro-main {
+  --intro-top: clamp(28px, 3vw, 44px);
+  padding-top: var(--intro-top);
+}
 .intro-hero, .intro-section, .intro-credits { max-width: 1100px; margin-right: auto; margin-left: auto; }
-.intro-hero { display: grid; grid-template-areas: "heading" "film" "question"; row-gap: 12px; padding-bottom: clamp(24px, 2.6vw, 38px); border-bottom: 1px solid var(--line); }
+.intro-hero {
+  display: grid;
+  grid-template-areas: "heading" "film" "question";
+  align-content: center;
+  min-height: calc(100svh - var(--intro-top));
+  row-gap: 12px;
+  padding-bottom: clamp(24px, 2.6vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
 .project-heading { grid-area: heading; align-self: center; min-width: 0; text-align: center; }
 .project-heading h1 { margin: 0; max-width: none; font-size: clamp(40px, 4vw, 60px); line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
 html[lang^="zh"] .project-heading h1 { letter-spacing: -.025em; }
@@ -159,7 +170,10 @@ html[lang^="zh"] .project-heading h1 { letter-spacing: -.025em; }
 .intro-hero .intro-title-film { grid-area: film; width: min(100%, 500px); justify-self: center; }
 .project-question { grid-area: question; max-width: 55ch; margin: 0 auto; font-size: 16px; line-height: 1.5; text-align: center; text-wrap: balance; }
 @media (min-width: 1060px) {
-  .intro-main { padding: clamp(38px, 3.6vw, 68px) clamp(28px, 3vw, 56px) 80px; }
+  .main.intro-main {
+    --intro-top: clamp(38px, 3.6vw, 68px);
+    padding-inline: clamp(28px, 3vw, 56px);
+  }
   .intro-main > .intro-hero {
     max-width: 1480px;
     grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
@@ -830,6 +844,7 @@ html[lang^="zh"] .project-heading h1 { letter-spacing: -.025em; }
   .sidebar .language-toggle { display: none; }
   .sidebar .nav { margin-top: 12px; }
   .main { padding: 72px 16px 50px; }
+  .main.intro-main { --intro-top: 72px; }
   .hero { margin-bottom: 16px; }
   .hero .quiet-link { margin-top: 11px; }
   .project-heading h1 { font-size: clamp(36px, 8vw, 52px); }
