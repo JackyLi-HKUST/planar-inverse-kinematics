@@ -276,7 +276,7 @@
               <p data-lang-en>The coordinate projections x and y form a right triangle. atan2(y,x) measures the angle from the positive x-axis to the target ray OT.</p>
               <p data-lang-zh>座標投影 x、y 形成直角三角形。atan2(y,x) 量度由正 x 軸轉到目標射線 OT 的角度。</p>
               <div class="math-block compact"><p><span class="math-purple">φ</span> = atan2(y,x)</p><p class="boxed"><span class="math-purple">φ</span> = <span id="phiInline">26.6°</span></p></div>
-              <div class="note"><b>Why atan2?</b><p data-i18n="atanNote">Unlike arctan(y/x), atan2 keeps the correct quadrant and also works when x = 0.</p></div>
+              <div class="note"><b>Why atan2?</b><p data-i18n="atanNote">atan2(y, x) measures the direction of a nonzero vector in the correct quadrant. When x = 0 and y is nonzero, it gives +90° or −90°.</p></div>
             </div>
             <div class="demo-card mini-diagram">
               <div class="demo-title"><span data-lang-en>TARGET DIRECTION</span><span data-lang-zh>目標方向</span><output>φ</output></div>
@@ -380,7 +380,7 @@
     </article>
   </main>
   <script src="assets/course-progress.js?v=exam-1"></script>
-  <script src="assets/i18n.js?v=sidebar-how-it-works"></script>
+  <script src="assets/i18n.js?v=atan2-direction"></script>
   <script src="assets/kinematics.js?v=learning-route"></script>
   <script src="assets/arm-drawing.js?v=bay-arm"></script>
   <script src="assets/guide.js?v=notebook-exam"></script>
